@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{--c:#231f20;--edge:#e5dfd8}
+body{margin:0;background:#fffcf4;color:#231f20;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+header,footer,nav,.logo,.row,aside,section,.unit,#search{display:flex;align-items:center;gap:20px}
+header,footer{padding:20px 5.5%;background:white;justify-content:space-between}
+header{min-height:90px}nav{width:74%;justify-content:space-between}nav a{font-weight:500;color:#231f20}
+a,summary{cursor:pointer;color:var(--c);text-decoration:none;font-weight:bold}a:hover,summary:hover{text-decoration:underline}
+.logo{color:#231f20;font:bold 31px Georgia;gap:10px}
+button,.btn{display:inline-block;background:color-mix(in srgb,var(--c),black 12%);color:white;border:0;border-radius:8px;padding:15px 22px;cursor:pointer;font:bold 15px Arial;transition:filter .18s}
+.btn:hover,button:hover{filter:brightness(.85);text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fed353;outline-offset:3px}
+main{min-height:74vh;outline:none}
+section{background:#231f20;color:white;min-height:475px;position:relative}
+section div{width:49%;padding:34px 0 34px 5.5%}
+section img{width:49%;height:100%;position:absolute;right:0;object-fit:cover;object-position:50% 37%}
+small{font:bold 13px Arial;letter-spacing:2px;text-transform:uppercase;color:#fed353}
+h1,h2,h3{font:clamp(34px,4.45vw,76px)/1.04 Georgia;letter-spacing:-.03em;margin:24px 0 18px}
+i{color:#fed353}section p{font-size:19px;color:#fffcf4;margin:0 0 32px}
+#search{background:white;padding:8px 8px 8px 20px;gap:8px;border-radius:10px;max-width:570px}
+#search input{border:0;flex:1;padding:9px}#search button{background:#fed353;color:#231f20;padding:16px 28px}
+section span{position:absolute;right:32px;bottom:24px;font:14px Arial;background:#231f20cc;border-radius:5px;padding:10px 16px}
+.wrap{width:89%;max-width:1500px;margin:42px auto}
+h2{font-size:40px;margin:0}h3{font-size:31px;margin:0 0 12px;color:color-mix(in srgb,var(--c),black 20%)}
+.row{justify-content:space-between;flex-wrap:wrap;margin:20px 0;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:20px 0}
+.unit,.panel,details{background:white;border:1px solid var(--edge);border-radius:12px;padding:22px}
+.unit{padding:16px;gap:16px;font:bold 17px/1.35 Arial;min-height:94px;color:#231f20}
+.unit:hover{border-color:var(--c);text-decoration:none}
+.unit strong,.tag,.soft{background:color-mix(in srgb,var(--c) 9%,white);color:color-mix(in srgb,var(--c),black 23%);border-radius:8px}
+.unit strong{min-width:78px;text-align:center;line-height:58px;font-size:16px}
+.unit:after{content:'↗';margin-left:auto;color:var(--c);font-size:21px}
+aside{margin:36px 0 22px;background:#fff0bb;gap:32px;border-radius:12px;overflow:hidden}
+aside img{width:24%;height:180px;object-fit:cover;object-position:center 56%}aside a{margin:16px 32px 16px auto}
+footer{font-size:14px;color:#575353;flex-wrap:wrap}
+#menu{display:none}
+.panel,details{margin:15px 0}.grid>*{margin:0;min-width:0}
+.tag{display:inline-block;padding:5px 11px;font-weight:bold;font-size:14px;margin-bottom:12px}
+label{display:block;font-weight:bold;margin:12px 0;flex:1;min-width:145px}
+input,select,textarea{font:inherit;color:#231f20;padding:12px;border-radius:8px;border:1px solid #bdb6b1;width:100%;min-width:0;background:white}
+textarea{min-height:105px}input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--c)}
+.narrow{max-width:850px}.muted{color:#645d59;font-size:14px}
+progress{width:100%;accent-color:var(--c)}
+.card{display:block;width:100%;min-height:280px;font:30px Georgia;white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+summary{padding:4px}details a{display:block;margin:12px 0}
+#filters>summary{display:none}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-wrap:wrap;min-height:70px}#menu{display:block}nav{display:none;width:100%}nav.open{display:flex;flex-wrap:wrap}aside{gap:16px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}section,aside,nav.open{display:block}nav a{display:block;padding:10px}section div{width:100%;padding:32px 5%}section img,aside img{position:static;width:100%;height:225px;display:block}aside div,aside a{margin:20px}h1{font-size:43px}h2{font-size:33px}h3{font-size:26px}small{font-size:10px}#search{padding:6px}#search button{padding:14px}#search input{font-size:14px}section span{right:12px;bottom:12px}.wrap{margin:26px auto}.row label{flex-basis:100%}.logo{font-size:26px}.panel,details{padding:16px}#filters>summary{display:block}.unit{font-size:15px;gap:10px}.unit strong{min-width:64px}.row{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main:focus{outline:none}
+@media(max-width:480px){#search input{font-size:16px}#search svg{display:none}}
+.seal{width:66px;height:66px;object-fit:contain;flex:none;vertical-align:middle}
+summary .seal,main p .seal{width:48px;height:48px;margin-right:12px}
+.source{border-left:4px solid var(--c);padding:12px 16px;background:white;margin:16px 0;font-size:15px}
+.source a,main a:not(.btn,.unit),summary{color:color-mix(in srgb,var(--c),black 25%)}
+#where select,#submission select,.row select{max-width:100%}
+@media(max-width:480px){.seal{width:54px;height:54px}}
+
+/* The uploaded artwork occupies x567–1404 and y745–1255 of its 2000px canvas. */
+header{padding-block:10px}
+.logo{width:146px;aspect-ratio:850/522;flex:none;background:url('/studyshare.png') 48.75% 50% / 235.294% auto no-repeat}
+body{font-family:"Avenir Next",Arial,sans-serif}
+h1,h2,h3,.card{font-family:"Arial Rounded MT Bold","Avenir Next",Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+h1{font-size:clamp(38px,4.65vw,80px);line-height:1.1}
+h1 i{font-style:normal;position:relative;display:inline-block}
+h1 i:after{content:"";position:absolute;bottom:-8px;left:1%;width:84%;height:9px;border-top:4px solid #fed353;border-radius:50%;transform:rotate(-1.4deg)}
+section p{margin-top:28px}
+.btn,button{border-radius:24px}
+header .btn,#menu,aside .btn{color:#231f20;background:#fed353}
+#search{border-radius:32px}
+.unit{border-radius:18px}
+.unit:hover{box-shadow:0 3px 0 var(--c)}
+aside{border-radius:20px}
+:focus-visible{outline:3px solid #977000;outline-offset:3px}
+section :focus-visible{outline:3px solid #fed353}
+@media(max-width:1150px){nav.open{width:100%}.logo{width:128px}}
+@media(max-width:760px){.logo{width:117px}header{padding-block:7px}h1{font-size:clamp(32px,11vw,55px)}h2{font-size:30px}section p{font-size:17px}#search{padding-left:12px}#search input{border-radius:22px}}
