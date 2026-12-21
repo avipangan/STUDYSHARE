@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: studyshare
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: STUDY_PASSWORD
+        generateValue: true

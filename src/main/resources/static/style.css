@@ -76,3 +76,17 @@ aside{border-radius:20px}
 section :focus-visible{outline:3px solid #fed353}
 @media(max-width:1150px){nav.open{width:100%}.logo{width:128px}}
 @media(max-width:760px){.logo{width:117px}header{padding-block:7px}h1{font-size:clamp(32px,11vw,55px)}h2{font-size:30px}section p{font-size:17px}#search{padding-left:12px}#search input{border-radius:22px}}
+
+.stack{margin:16px 0 32px;background:#fff;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.stack>*+*{border-top:1px solid var(--edge)}
+.folder,.file-row{display:flex;align-items:center;gap:18px;padding:18px 22px;justify-content:space-between}
+.folder>div,.file-row>div:first-child{flex:1;min-width:0}
+.folder>div>div{font-weight:400;color:#302d29}
+.folder svg{width:32px;flex:none;fill:color-mix(in srgb,var(--c) 12%,white);stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.folder:hover,.folder:focus-visible{background:#fffae8;text-decoration:none;outline-offset:-4px}
+.file-row h3{font-size:22px;margin:0 0 4px}
+.file-row p{margin:6px 0 0}
+.file-row .tag{margin-bottom:6px}
+.bookmark[aria-pressed=true]{background:#fed353;color:#231f20}
+.panel>.bookmark{float:right}
+@media(max-width:760px){.file-row{align-items:flex-start;flex-direction:column}.folder,.file-row{padding:15px;gap:12px}.folder svg{width:24px}.folder span{max-width:65px}.bookmark{padding:10px 14px}}

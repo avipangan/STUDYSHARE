@@ -30,9 +30,10 @@ public class Library {
  final Map<String,Deque<Instant>> limits=new HashMap<>();
  Library(JdbcTemplate db,ObjectMapper json)throws IOException{
   this.db=db; this.json=json;
-  Files.createDirectories(files);
-  db.execute("create table if not exists directory(id int primary key,doc clob)");
-  db.execute("create table if not exists resources(id bigint generated always as identity primary key,doc clob,status varchar,reason varchar,created date,storage varchar,original varchar,bytes bigint)");
+  
+  db.execute("create table if not exists directory(id int primary key,doc text)");
+  db.execute("create table if not exists resources(id bigint generated always as identity primary key,doc text,status varchar,reason varchar,created date,storage varchar,original varchar,bytes bigint)");
+  db.execute("alter table resources add column if not exists pdf_data bytea");
   if(db.queryForObject("select count(*) from directory",Integer.class)==0)
    db.update("insert into directory values(1,?)",Files.readString(Path.of("directory.json")));
   else try(var original=getClass().getResourceAsStream("/initial-empty.json")){
@@ -68,8 +69,8 @@ public class Library {
   db.update("update directory set doc=? where id=1",json.writeValueAsString(d));
  }
  List<Resource> list(boolean all,String q){
-  return db.query("select * from resources where (? or status='Approved') and lower(doc) like ? order by id desc",(rs,i)->{
-   try{return new Resource(rs.getLong("id"),json.readValue(rs.getString("doc"),Entry.class),rs.getString("status"),rs.getString("reason"),rs.getString("created"),rs.getLong("bytes"));}
+  return db.query("select id,doc,status,reason,created,bytes from resources where (? or status='Approved') and lower(doc) like ? order by id desc",(rs,i)->{
+   try{return new Resource(rs.getLong("id"),json.readValue(rs.getString("doc"),Entry.class),rs.getString("status"),all?rs.getString("reason"):null,rs.getString("created"),rs.getLong("bytes"));}
    catch(IOException e){throw new UncheckedIOException(e);}
   },all,"%"+q.toLowerCase(Locale.ROOT)+"%");
  }
@@ -77,7 +78,7 @@ public class Library {
  @GetMapping("/admin/list") List<Resource> queue(){return list(true,"");}
  @PostMapping("/admin/{id}/decision") void decide(@PathVariable long id,@RequestBody Decision d){
   check(List.of("Approved","Rejected","Changes requested").contains(d.status)&&("Approved".equals(d.status)||valid(d.reason,1000)),"Give a reason for this decision");
-  check(db.update("update resources set status=?,reason=? where id=? and status='Pending'",d.status,d.reason,id)==1,"Already reviewed");
+  check(db.update("update resources set status=?,reason=?,pdf_data=case when ?='Approved' then pdf_data else null end where id=? and status='Pending'",d.status,d.reason,d.status,id)==1,"Already reviewed");
  }
  void validatePdf(MultipartFile f)throws IOException{
   check(f!=null&&f.getSize()<=10485760&&f.getSize()>5&&f.getOriginalFilename().toLowerCase(Locale.ROOT).endsWith(".pdf")
@@ -107,7 +108,8 @@ public class Library {
    check(count==1&&e.items.isEmpty(),"Attach one PDF");
    validatePdf(f);
    key=UUID.randomUUID()+".pdf";
-   Files.write(files.resolve(key),f.getBytes(),StandardOpenOption.CREATE_NEW);
+   long used=db.queryForObject("select coalesce(sum(bytes),0) from resources where pdf_data is not null",Long.class);
+   if(used+f.getSize()>400L*1024*1024)throw new ResponseStatusException(HttpStatus.INSUFFICIENT_STORAGE,"PDF space is full. Please contact the moderator.");
   }else{
    check(count==0&&List.of("Flashcards","Quiz").contains(e.type)&&!e.items.isEmpty()&&e.items.size()<=200,"Add 1–200 items");
    for(var item:e.items){
@@ -116,15 +118,22 @@ public class Library {
      &&new HashSet<>(item.choices).size()==4&&item.choices.contains(item.answer)&&valid(item.explanation,1500),"Provide four different choices, a correct answer and explanation");
    }
   }
-  db.update("insert into resources(doc,status,created,storage,original,bytes) values(?,'Pending',current_date,?,?,?)",
-   json.writeValueAsString(e),key,f==null?null:f.getOriginalFilename(),f==null?0:f.getSize());
+  db.update("insert into resources(doc,status,created,storage,original,bytes,pdf_data) values(?,'Pending',current_date,?,?,?,?)",
+   json.writeValueAsString(e),key,f==null?null:f.getOriginalFilename(),f==null?0:f.getSize(),f==null?null:f.getBytes());
  }
  @GetMapping("/pdf/{id}") ResponseEntity<byte[]> pdf(@PathVariable long id,@RequestParam(defaultValue="false") boolean download)throws IOException{return file(id,false,download);}
  @GetMapping("/admin/pdf/{id}") ResponseEntity<byte[]> review(@PathVariable long id)throws IOException{return file(id,true,false);}
  ResponseEntity<byte[]> file(long id,boolean admin,boolean download)throws IOException{
-  var keys=db.queryForList("select storage from resources where id=? and storage is not null and (? or status='Approved')",String.class,id,admin);
+  var keys=db.query("select storage,pdf_data from resources where id=? and storage is not null and (? or status='Approved')",(rs,i)->{
+   byte[] content=rs.getBytes("pdf_data");
+   if(content!=null)return content;
+   String key=rs.getString("storage");
+   if(!key.matches("[a-f0-9-]{36}[.]pdf"))throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+   try{return Files.readAllBytes(files.resolve(key));}
+   catch(IOException ex){throw new ResponseStatusException(HttpStatus.NOT_FOUND);}
+  },id,admin);
   if(keys.isEmpty())throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-  return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).header("Content-Disposition",(download?"attachment":"inline")+"; filename=study-"+id+".pdf").body(Files.readAllBytes(files.resolve(keys.getFirst())));
+  return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).header("Content-Disposition",(download?"attachment":"inline")+"; filename=study-"+id+".pdf").body(keys.getFirst());
  }
  @ExceptionHandler({ResponseStatusException.class,MaxUploadSizeExceededException.class,NullPointerException.class,com.fasterxml.jackson.core.JsonProcessingException.class})
  ResponseEntity<String> error(Exception ex){

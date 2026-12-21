@@ -18,8 +18,32 @@ function meta(r){
  const e=r.entry,p=e.place
  return `<span class="tag">${esc(e.type)}</span><h3>${esc(e.title)}</h3>${esc(e.subject)} · ${esc([p.program,p.track].filter(Boolean).join(' / '))}<p class="muted">${esc(e.author)} · ${r.date} · ${r.bytes?Math.ceil(r.bytes/1024)+' KB':e.items.length+' items'}</p>`
 }
+function saveControl(id){
+ const saved=Boolean(historyData[id]?.saved)
+ return `<button class="soft bookmark" type="button" data-save="${id}" aria-pressed="${saved}">${saved?'✓ Saved':'Save'}</button>`
+}
+main.addEventListener('click',event=>{
+ const button=event.target.closest('[data-save]')
+ if(!button)return
+ const id=button.dataset.save,state=historyData[id]??={}
+ state.saved=!state.saved
+ localStorage.studyshare=JSON.stringify(historyData)
+ if(location.hash==='#study'){route();return}
+ for(const el of document.querySelectorAll('[data-save="'+id+'"]')){
+  el.setAttribute('aria-pressed',String(state.saved))
+  el.textContent=state.saved?'✓ Saved':'Save'
+ }
+})
+function folders(list,base,rows){
+ const sorted=[...list].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))
+ return `<div class="row"><h3>Subjects</h3><span class="muted">${list.length} folders</span></div><div class="stack">${sorted.map(s=>{
+  const count=rows(s.name).length
+  const [code,...title]=s.name.split(' · ')
+  return `<a class="folder" href="#${base}/${enc(s.name)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 10h20"/></svg><div><b>${esc(code)}</b><div>${esc(title.join(' · '))}</div></div><span class="muted">${count||'Empty'}${count===1?' resource':count?' resources':''}</span>›</a>`
+ }).join('')}</div>`
+}
 function cards(rows){
- return rows.length?grid(rows.map(r=>`<article class="panel" style="--c:${unit(r.entry.place.program).color}">${meta(r)}${link('resource/'+r.id,'Details →')} ${r.bytes?` · <a target="_blank" href="${pdfUrls.get(r.id)}">Preview</a> · <a href="${pdfUrls.get(r.id)}" download="StudyShare.pdf">Download</a>`:''}</article>`).join('')):panel('No saved materials here yet. '+link('share','Add a resource →'))
+ return rows.length?'<div class="stack">'+rows.map(r=>`<article class="file-row" style="--c:${unit(r.entry.place.program).color}"><div>${meta(r)}</div><div class="actions">${saveControl(r.id)}${link('resource/'+r.id,'Details →')} ${r.bytes?` · <a target="_blank" href="${pdfUrls.get(r.id)}">Preview</a> · <a href="${pdfUrls.get(r.id)}" download="StudyShare.pdf">Download</a>`:''}</div></article>`).join('')+'</div>':panel('No saved materials here yet. '+link('share','Add a resource →'))
 }
 function logo(u){
  return Object.hasOwn(sources.units,u.code)?`<img class="seal" src="./logos/${enc(u.code)}.png" alt="${esc(u.code)}">`:`<strong>${esc(u.code)}</strong>`
@@ -73,7 +97,7 @@ function library(name,t,y,term,subject){
   $('#folders').innerHTML=link(base,'← Subjects')+`<h3>${esc(subject)}</h3>${select('type','Resource type',['All',...types])}<div id="list"></div>`
   const draw=()=>$('#list').innerHTML=cards(rows(subject).filter(r=>$('#type').value==='All'||r.entry.type===$('#type').value))
   $('#type').onchange=draw;draw()
- }else $('#folders').innerHTML=list.length?grid(list.map(s=>link(base+'/'+enc(s.name),s.name+' · '+rows(s.name).length+' resources','unit')).join('')):panel('No subjects listed for this term yet. A moderator can add curriculum placements.')
+ }else $('#folders').innerHTML=list.length?folders(list,base,rows):panel('No subjects listed for this term yet. A moderator can add curriculum placements.')
 }
 function catalog(route,q=''){
  let type={flashcards:'Flashcards',quizzes:'Quiz'}[route]
@@ -139,7 +163,7 @@ function resource(id){
  const state=historyData[id]??={};state.viewed=Date.now()
  function save(){localStorage.studyshare=JSON.stringify(historyData)}
  save()
- page(e.title,panel(meta(r).replace(/<h3>.*?<\/h3>/s,'')+esc(e.description))+'<div id="tool"></div>',true)
+ page(e.title,panel(saveControl(r.id)+meta(r).replace(/<h3>.*?<\/h3>/s,'')+esc(e.description))+'<div id="tool"></div>',true)
  const tool=$('#tool')
  if(r.bytes){
   tool.innerHTML=`<div class="actions"><a class="btn" target="_blank" href="${pdfUrls.get(id)}">Preview PDF ↗</a><a href="${pdfUrls.get(id)}" download="StudyShare.pdf">Download PDF</a>${btn('done',state.done?'Completed':'Mark complete','soft')}</div>`
@@ -192,8 +216,9 @@ async function route(){
  case 'share':return share(...args)
 
  case 'study':{
-  const seen=R.filter(r=>historyData[r.id]).sort((a,b)=>historyData[b.id].viewed-historyData[a.id].viewed)
-  return page('My Study','<p>Progress saved on this device. Clearing browser data removes it.</p>'+(seen.map(r=>{
+  const saved=R.filter(r=>historyData[r.id]?.saved)
+  const seen=R.filter(r=>historyData[r.id]?.viewed).sort((a,b)=>historyData[b.id].viewed-historyData[a.id].viewed)
+  return page('My Study','<p>Progress saved on this device. Clearing browser data removes it.</p><h3>Saved</h3>'+(saved.length?cards(saved):panel('Choose Save on any resource to keep it here.'))+'<h3>Recently opened</h3>'+(seen.map(r=>{
    const s=historyData[r.id]
    return panel(link('resource/'+r.id,r.entry.title)+' · '+(s.done?'Completed':'In progress')+(s.score!=null?' · '+s.score+'/'+r.entry.items.length:''))
   }).join('')||link('programs','Browse programs →')))

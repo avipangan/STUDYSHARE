@@ -14,7 +14,8 @@ import java.util.UUID;
 
 @Controller @SpringBootApplication
 public class StudyShare {
- public static void main(String[] args){ SpringApplication.run(StudyShare.class,args); }
+ public static void main(String[] args){ if("cloud".equals(System.getenv("SPRING_PROFILES_ACTIVE"))) Cloud.configure(); SpringApplication.run(StudyShare.class,args); }
+ @GetMapping("/health") @org.springframework.web.bind.annotation.ResponseBody String health(){return "ok";}
  @GetMapping("/") String home(){return "home";}
  @Bean InMemoryUserDetailsManager users(){
   String pass=System.getenv("STUDY_PASSWORD");
@@ -26,7 +27,7 @@ public class StudyShare {
    .password("{bcrypt}"+new BCryptPasswordEncoder().encode(pass)).roles("MOD").build());
  }
  @Bean SecurityFilterChain access(HttpSecurity http)throws Exception{
-  return http.authorizeHttpRequests(a->a.requestMatchers("/admin/**").hasRole("MOD").anyRequest().permitAll())
+  return http.addFilterBefore(new LoginLimit(),org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class).authorizeHttpRequests(a->a.requestMatchers("/admin/**").hasRole("MOD").anyRequest().permitAll())
    .formLogin(f->f.defaultSuccessUrl("/#moderate",true))
    .logout(l->l.logoutSuccessUrl("/")).build();
  }
