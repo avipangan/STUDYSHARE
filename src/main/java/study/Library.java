@@ -21,7 +21,7 @@ public class Library {
  record Subject(String name,List<Place> places){}
  record Directory(List<Unit> units,List<Subject> subjects){}
  record Item(String question,String answer,List<String> choices,String explanation){}
- record Entry(String type,String title,String description,String author,String subject,Place place,List<Item> items,boolean permission){}
+ record Entry(String type,String period,String title,String description,String author,String subject,Place place,List<Item> items,boolean permission){}
  record Resource(long id, Entry entry,String status,String reason,String date,long bytes){}
  record Decision(String status,String reason){}
  final JdbcTemplate db;
@@ -34,6 +34,7 @@ public class Library {
   db.execute("create table if not exists directory(id int primary key,doc text)");
   db.execute("create table if not exists resources(id bigint generated always as identity primary key,doc text,status varchar,reason varchar,created date,storage varchar,original varchar,bytes bigint)");
   db.execute("alter table resources add column if not exists pdf_data bytea");
+  db.execute("create table if not exists curriculum_history(revision varchar primary key, previous_doc text)");
   if(db.queryForObject("select count(*) from directory",Integer.class)==0)
    db.update("insert into directory values(1,?)",Files.readString(Path.of("directory.json")));
   else try(var original=getClass().getResourceAsStream("/initial-empty.json")){
@@ -41,6 +42,38 @@ public class Library {
    if(db.queryForObject("select count(*) from resources",Integer.class)==0 &&
       directory().equals(json.readValue(original,Directory.class)))
     db.update("update directory set doc=? where id=1",Files.readString(Path.of("directory.json")));
+  }
+  updateCurriculum();
+ }
+ // Keep a recoverable snapshot and migrate only once. Never rewrite submitted resources.
+ private void updateCurriculum()throws IOException{
+  String revision="hau-2026-12";
+  if(db.queryForObject("select count(*) from curriculum_history where revision=?",Integer.class,revision)>0)return;
+  String before=db.queryForObject("select doc from directory where id=1",String.class);
+  var current=json.readValue(before,Directory.class);
+  var next=json.readValue(Files.readString(Path.of("directory.json")),Directory.class);
+  if(current.equals(next)){
+   db.update("insert into curriculum_history values(?,?)",revision,before);
+   return;
+  }
+  try(var input=getClass().getResourceAsStream("/migrations/pre-periods.json")){
+   var prior=json.readValue(input,Directory.class);
+   if(!current.units.equals(prior.units))return; // do not overwrite a custom program structure
+   for(Subject s:current.subjects){
+    for(Place p:s.places){
+     if(prior.subjects.stream().anyMatch(x->x.name.equals(s.name)&&x.places.contains(p)))continue;
+     if(!fits(next,p,true))return;
+     Subject target=next.subjects.stream().filter(x->x.name.equals(s.name)).findFirst().orElse(null);
+     if(target==null){target=new Subject(s.name,new ArrayList<>());next.subjects.add(target);}
+     if(!target.places.contains(p))target.places.add(p);
+    }
+   }
+   String after=json.writeValueAsString(next);
+   new org.springframework.transaction.support.TransactionTemplate(
+    new org.springframework.jdbc.datasource.DataSourceTransactionManager(db.getDataSource())).executeWithoutResult(tx->{
+     db.update("insert into curriculum_history values(?,?)",revision,before);
+     db.update("update directory set doc=? where id=1",after);
+   });
   }
  }
  @GetMapping("/directory") Directory directory()throws IOException{
@@ -65,7 +98,8 @@ public class Library {
   for(var u:directory().units)for(var p:u.programs)check(names.contains(p.name),"Archive existing programs instead of removing them");
   var subjects=new HashSet<String>();
   for(var s:d.subjects)check(valid(s.name,300)&&subjects.add(s.name)&&!s.places.isEmpty()&&s.places.stream().allMatch(p->fits(d,p,true)),"Check subjects and placements");
-  for(var r:list(true,"")) check(d.subjects.stream().anyMatch(s->s.name.equals(r.entry.subject)&&s.places.contains(r.entry.place)),"Keep all placements with submissions");
+  var old=directory();
+  for(var r:list(true,"")) if(old.subjects.stream().anyMatch(s->s.name.equals(r.entry.subject)&&s.places.contains(r.entry.place))) check(d.subjects.stream().anyMatch(s->s.name.equals(r.entry.subject)&&s.places.contains(r.entry.place)),"Keep all placements with submissions");
   db.update("update directory set doc=? where id=1",json.writeValueAsString(d));
  }
  List<Resource> list(boolean all,String q){
@@ -99,6 +133,7 @@ public class Library {
   check(payload.length()<500000,"Submission too long");
   Entry e=json.readValue(payload,Entry.class);
   Directory d=directory();
+  check(e.period==null||List.of("Prelims","Midterms","Finals","Whole semester").contains(e.period),"Choose a valid exam period");
   check(e.permission&&valid(e.author,80)&&valid(e.title,140)&&valid(e.description,1500),"Complete all fields and confirm permission");
   check(fits(d,e.place,false)&&d.subjects.stream().anyMatch(s->s.name.equals(e.subject)&&s.places.contains(e.place)),"Select a listed subject");
   var f=request.getFile("file");

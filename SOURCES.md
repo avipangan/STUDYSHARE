@@ -1,6 +1,6 @@
 # HAU sources
 
-These are historical reference curricula. Check the source for prerequisites, elective options and applicability to your admission year. Courses without a verified schedule use year 0 internally. The app labels these as unassigned.
+Latest accessible HAU program sheets checked 21 December 2026. Dates are effective school years, not a guarantee that a plan applies to every student. Prelims, Midterms and Finals classify study resources, not official course requirements. Check the source for prerequisites, elective options and applicability to your admission year.
 
 ## Department marks
 
@@ -18,43 +18,50 @@ These are historical reference curricula. Check the source for prerequisites, el
 
 | Program or track | HAU reference | Placements |
 |---|---|---:|
-| Accountancy | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sba/pdf/BSA_1819_10272020.pdf) | 62 |
+| Accountancy | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/2) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EV_QRJf9CYpLkT_jWnx96z8BeuwXodR0O6ouyTVxQHrEjA?e=vc5uqg) | 76 |
 | Management Accounting | [Archived curriculum · 2020-2021 · BSMA portion of BSMA to BSA](https://www.hau.edu.ph/programs/sba/pdf/BSMAleadingtoBSA_03292021.pdf) | 65 |
-| Aviation Management | [Program page · no verified schedule](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/88) | 0 |
-| Business Administration / Business Management | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/sba/pdf/BSBA_BUSMGMT_2020-2021_Curricula_%20June222020.pdf) | 58 |
-| Business Administration / Financial Management | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/sba/pdf/BSBA_FinMgmt%20_2020-2021_Curricula_June222020.pdf) | 58 |
-| Business Administration / Human Resource Management | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/sba/pdf/BSBA_HRM_2020-2021_Curricula_June222020.pdf) | 58 |
-| Business Administration / Legal Management | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/sba/pdf/BSBA_LEGAL_2020-2021_Curricula_June222020.pdf) | 58 |
-| Business Administration / Marketing Management | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/sba/pdf/BSBA_Marketing_2020-2021_Curricula_June%20222020.pdf) | 58 |
-| Aeronautical Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/BSAeronautical2018.pdf) | 79 |
-| Architecture | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/Architecture2018.pdf) | 81 |
-| Civil Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/CE2018.pdf) | 77 |
-| Computer Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/CompEng2018.pdf) | 82 |
-| Electrical Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/EE2018.pdf) | 81 |
-| Electronics Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/ELECENG2018.pdf) | 81 |
-| Industrial Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/IE2018.pdf) | 67 |
-| Mechanical Engineering | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/sea/pdf/ME2018.pdf) | 85 |
-| Computer Science | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/SoC/pdf/BSCS-2018-2019-Amended_Curriculum_11May2020.pdf) | 57 |
-| Cybersecurity | [Archived curriculum · 2020-2021](https://www.hau.edu.ph/programs/SoC/pdf/BSCyberSec_2020-2021.pdf) | 57 |
-| Entertainment and Multimedia Computing / Digital Animation | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/SoC/pdf/BSEMC-2018-2019-Amended_Curriculum_11May2020.pdf) | 53 |
-| Information Technology / Network Administration | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/SoC/pdf/BSIT-NW-2018-2019-Amended_Curriculum_11May2020.pdf) | 56 |
-| Information Technology / Web Development | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/SoC/pdf/BSIT-WD-2018-2019-Amended_Curriculum_11-May-2020.pdf) | 56 |
-| Hospitality Management | [Program page · no verified schedule](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27) | 0 |
-| Tourism Management | [Program page · no verified schedule](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30) | 0 |
-| International Gastronomy | [Program page · no verified schedule](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/87) | 0 |
-| Communication | [Archived curriculum · 2018-2019](https://drive.google.com/file/d/1iHSbFfB003PendFHVwZbLFRFbOVCLKHY/view?usp=sharing) | 56 |
-| Psychology / Bachelor of Science in Psychology | [Archived curriculum · 2018-2019](https://drive.google.com/file/d/1mUYvQqzkjFXbdLc0NwaSgDtDVjXuR2R4/view?usp=sharing) | 45 |
-| Psychology / Bachelor of Arts in Psychology | [Program page · no verified schedule](https://www.hau.edu.ph/programs/school-of-arts-and-sciences/15) | 0 |
-| Elementary Education | [Course outlines · term unassigned](https://www.hau.edu.ph/programs/school-of-education/20) | 16 |
-| Physical Education | [Course outlines · term unassigned](https://www.hau.edu.ph/programs/school-of-education/22) | 22 |
-| Secondary Education / English | [Archived curriculum · 2020-2021 · amended 2018–19 plan](https://www.hau.edu.ph/programs/sed/pdf/BSED-ENG_1st2ndyear_05252020.pdf) | 60 |
-| Secondary Education / Mathematics | [Archived curriculum · 2020-2021 · amended 2018–19 plan](https://www.hau.edu.ph/programs/sed/pdf/BSED-MATH_1st2ndyear_05262020.pdf) | 57 |
-| Secondary Education / Science | [Archived curriculum · 2020-2021 · amended 2018–19 plan](https://www.hau.edu.ph/programs/sed/pdf/BSED-SCI_1st2ndyear_06222020.pdf) | 57 |
-| Secondary Education / Religious Education | [Archived curriculum · 2020-2021 · Religious and Values Education · amended 2018–19 plan](https://www.hau.edu.ph/programs/sed/pdf/BSED-RelValEd_1st2ndyear_05262020.pdf) | 60 |
-| Special Needs Education | [Archived curriculum · 2020-2021 · amended 2018–19 plan](https://www.hau.edu.ph/programs/sed/pdf/BSNED_1st2ndyear_06262020.pdf) | 53 |
-| Medical Technology | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/snams/pdf/BS%20MedTech2018.pdf) | 55 |
-| Nursing | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/snams/pdf/SNAMS_20182019_09242021.pdf) | 60 |
-| Radiologic Technology | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/snams/pdf/BSRadTech2018.pdf) | 56 |
-| Criminology | [Archived curriculum · 2018-2019](https://www.hau.edu.ph/programs/ccjef/pdf/BSCrim_06182020.pdf) | 73 |
-| Forensic Science | [Archived curriculum · 2019-2020](https://www.hau.edu.ph/programs/ccjef/pdf/BSFS_06182020.pdf) | 74 |
+| Aviation Management | [HAU curriculum · 2024–25 · Airport Management](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/88) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EcngPyuy6OdIhkXaVkfr1tYBKsKxppSg9c5mtu4Ta0h9nQ?e=3BDaiR) | 47 |
+| Business Administration / Business Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ESxVwDoV6UlNvxuCquSlutABMCfddxQXQffVGmfUr1eVVQ?e=y0LGKP) | 58 |
+| Business Administration / Financial Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EcatMiY3cdRLkhiaOUENm24BzHpTyEEtrZ0PkMGH603MSQ?e=Bzj3lV) | 58 |
+| Business Administration / Human Resource Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EbGtr4yJGN1JqEWHklstxzgBTSn16jF8MXRMzzwDfEPvKw?e=EPhePR) | 58 |
+| Business Administration / Legal Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/Ea5U1tDty-5LsBvjU1IRdhIB2fRUqLQSFJwXCyqouQBftQ?e=JDvKa6) | 58 |
+| Business Administration / Marketing Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EYmpjU2mI4hIonH07REdTPUB9vEN-3qrDDXTamDWDUbSpw?e=y3Ttrw) | 58 |
+| Aeronautical Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/4) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EaypXssa1KZIg8SiGIFb7AIBqDPI6zh7aw5VFOWfTmV9Eg?e=SGboWP) | 77 |
+| Architecture | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/5) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ESZY2YW2GllFjNy1xhGystQB355ffgkCiVqc_4uDlMVc1A?e=iM8HHm) | 79 |
+| Civil Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/6) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ET1LC_tt5xlKjaq95sjD0XgBWQjuo1xdG4KpGFJW39Bzzw?e=Uz8c14) | 75 |
+| Computer Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/7) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EY-ZWq1wgJxFo_dQMGSZ5oQBell1TxWgJchSXuD8mV24_Q?e=AAXvUM) | 80 |
+| Electrical Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/9) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ER65bhW60j1Jr-BCezzay-kBCG5hWV9NC1e3GY5YGWH1Pg?e=ITa4zw) | 80 |
+| Electronics Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/8) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EUDEuvuCcoBPsxzBh3Xgd0sByQy3xHT014-34M9BjaKslQ?e=NZGlTf) | 80 |
+| Industrial Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/10) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EeQk2F_XlKFHmv5Z9VllaWkB3lTAsaX_nVmsWgov4O3GHg?e=aSEnKk) | 66 |
+| Mechanical Engineering | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/11) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EeAB62ujX3lAgIsWeWC3LfkB1JQ0JRiBeSfS49eUO--ahg?e=RdHnzd) | 84 |
+| Computer Science / Artificial Intelligence | [HAU curriculum · 2026–27](https://www.hau.edu.ph/programs/school-of-computing/46) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/IQAm9f9d9SKfTa_FHcafhij9AZQwI26Fra9EbZGVOLuDkBo?e=iBfeIn) | 57 |
+| Computer Science / General | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-computing/46) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EYB36n2bZKdEkHOYGlSHhNABGwxRQHAOGxE8pXxchgyrgQ?e=D0SfDW) | 57 |
+| Cybersecurity | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-computing/78) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/Efz0seRBHqBCj0H-K5FZ2FUB7PQulsp8q-3ayr15e9KuVA?e=n5zJn8) | 57 |
+| Entertainment and Multimedia Computing / Digital Animation | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-computing/45) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EVj4-UNIXYBLt8wKZbW9VLgBT7oEK0ZLvTS3yLg-KiybkQ?e=4o4PWo) | 54 |
+| Information Technology / Network Administration | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-computing/44) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ESuZ1gyhCcdJnjk_ZxbCVnUBYRN7cOHrxV7c8pb77aC5Dg?e=jrbWZR) | 55 |
+| Information Technology / Web Development | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-computing/44) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EfPyCSz-fbBKiTL3AwS6QBYBg79p8zinIExi6Z-fK6DiIw?e=RwVJEg) | 56 |
+| Hospitality Management / Accommodations and Lodging Operations | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EQnAAK-wvMFPiKyAusOzuB4BjF_8CnRya-ouAnYZR7O4zA?e=6PiJUo) | 61 |
+| Hospitality Management / Culinary Arts and Kitchen Operations | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EUkF7fw8DWJFoQS0_-ebFlABuXTAoGhujEkNeg6WnlDQzA?e=KI5Wve) | 61 |
+| Hospitality Management / Restaurant and Food Service Operations | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EZrwIzdFSxtIhFGnVwe6T_YBIVxxpzAMz53Q-gKjXIYmXw?e=fMmEiH) | 61 |
+| Tourism Management / Destination Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ET8lAqQyol1CrUVC-GzIOL4BqMduKHP6SCS3sEGAtY9-2w?e=yj639J) | 61 |
+| Tourism Management / Travel and Tour Operations | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EWD0gDEU8kVOqyOPuefDjCEBUtgXadBqJ8-xGOxnBVgMpA?e=Xvm5GT) | 61 |
+| Tourism Management / Events Management | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EUcc6Ab3VH1Lsjo-tO6Jb9gB8yq6rEEjVrV6AEbUJm0yRg?e=kHQ8lS) | 61 |
+| International Gastronomy | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/87) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EciTTF2xncdJrfodrytbyI8BrD0PgvUsxZwQCqrvScW5mg?e=VkmTXk) | 46 |
+| Communication | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-arts-and-sciences/14) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ESuUgrtLdcZBu7kuos_8_HAB6txu-wCJg2nVBjPCVVmXRw?e=3n40fu) | 56 |
+| Psychology / Bachelor of Science in Psychology | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-arts-and-sciences/15) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ETEGNZ_78qdCq4rSQlGbRqIBH51kKS6jDqXiWhtu9P7nIA?e=MkQWU7) | 45 |
+| Psychology / Bachelor of Arts in Psychology | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-arts-and-sciences/85) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EXjBuZwbr5tCh8HSVaZr48MBCe4hGL198QmHWu9T-uz3Fw?e=ftDHLY) | 41 |
+| Elementary Education | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/20) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EWFlXlyCET5Mluy2Si1vum0BPTZXSFG-xwnJNs8r_FJbHA?e=z3Hbv2) | 57 |
+| Physical Education | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/22) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EZFmX14m9i5EnGDmNv7uD80B-oyHzmpo6TCunHxDzXNPvA?e=RkhqAV) | 60 |
+| Secondary Education / English | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/23) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/Ed2yIlQiqz5LjMog1uSVDIMBRNj2-_PAJFFqwCTPHyMFmg?e=ye5H0e) | 60 |
+| Secondary Education / Mathematics | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/80) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EZdhmpolvk1Fl8C6mFfXTTUBw1LXHiHkGjDWe8NHRNbc6A?e=gMKvaz) | 57 |
+| Secondary Education / Science | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/81) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EZBAQh31ivZHqGmvAlPx2AYBhU8YOA2bBwprHM36Il7IoA?e=H3drGb) | 58 |
+| Secondary Education / Filipino | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/82) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EWGfWCs0B1lJoUE93MHzkfcBwO5gOpv4lW78jaC-AX1xEg?e=BEZaFe) | 59 |
+| Secondary Education / Social Studies | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/83) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EV9jiG3ScRtIgvaYcHEn0QUBB4is9XogDmspFBbxDeio_A?e=Nj2dSs) | 60 |
+| Secondary Education / Religious and Values Education | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-education/84) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EdcM4jI5c0NNh6XtroEy0hIBBBP6BD6q40E5uVAcHI0uXw?e=3F1VM8) | 60 |
+| Special Needs Education | [HAU curriculum · 2020–21](https://www.hau.edu.ph/programs/school-of-education/21) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EQEddqQNmWhHj6sCuu-092kBsnjBGyz5G6fscJlmQjnxhQ?e=u5hc70) | 53 |
+| Medical Technology | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/33) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EedglThZt21DtHkWeNVB1uMBCTwDEaoIdjnrql7myaUFuw?e=SdpPs2) | 55 |
+| Nursing | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/31) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ETmERACli_RJsvrTAQGVgcoBmSyzEMmDSGChEKGlqxNXLQ?e=3paNYl) | 60 |
+| Radiologic Technology | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/32) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EQRbc4CDeuxPgLUeHRWMvpsBYw3B-EASrE6iCQAhKUPqkg?e=vEXVP3) | 56 |
+| Criminology | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/college-of-criminal-justice-education-and-forensics/72) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/ETwqs5us3jpApqUdKUCohnwBN2Pu6_KuoSSoHGVJ81NtGg?e=lflcSF) | 74 |
+| Forensic Science | [HAU curriculum · 2022–23](https://www.hau.edu.ph/programs/college-of-criminal-justice-education-and-forensics/73) · [PDF](https://hauph-my.sharepoint.com/:b:/g/personal/webdrive_hau_edu_ph/EVhYL97jUCtNn3cJg0F7204BHFOxqJqryRKC6KNGsDcbiQ?e=oVJirY) | 76 |
 | Aircraft Maintenance Technology — Diploma | [Program page · no verified schedule](https://www.hau.edu.ph/programs/hau-aviation-institute/90) | 0 |

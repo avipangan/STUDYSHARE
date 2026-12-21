@@ -93,3 +93,11 @@ section :focus-visible{outline:3px solid #fed353}
 
 .shared-link{background:#231f20;color:#fff;text-align:center;padding:10px 5%;font-size:14px}
 .shared-link a{color:#fed353;display:inline-block;margin:0 8px}
+
+.periods{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.periods a{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--edge);background:white;padding:11px 16px;border-radius:14px}
+.periods a span{background:#0001;border-radius:30px;min-width:24px;text-align:center;font-size:14px}
+main .periods a[aria-current]{background:color-mix(in srgb,var(--c),black 26%);color:white;border-color:transparent}
+.periods a[aria-current] span{background:#ffffff24}
+#folders .row label{max-width:340px}
+@media(max-width:640px){.periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.periods a{padding:10px;font-size:14px;gap:3px}.periods a:first-child{grid-column:1/-1}}

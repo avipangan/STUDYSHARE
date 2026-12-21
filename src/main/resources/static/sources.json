@@ -13,17 +13,21 @@
   "programs": {
     "Accountancy": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSA_1819_10272020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/2",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
+          "1S",
           "21",
           "22",
+          "2S",
           "31",
           "32",
+          "3S",
           "41",
-          "42"
+          "42",
+          "51"
         ]
       }
     },
@@ -48,14 +52,22 @@
     "Aviation Management": {
       "": {
         "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/88",
-        "label": "Program page · no verified schedule",
-        "terms": []
+        "label": "HAU curriculum · 2024–25 · Airport Management",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "41"
+        ]
       }
     },
     "Business Administration": {
       "Business Management": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSBA_BUSMGMT_2020-2021_Curricula_%20June222020.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -68,8 +80,8 @@
         ]
       },
       "Financial Management": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSBA_FinMgmt%20_2020-2021_Curricula_June222020.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -82,8 +94,8 @@
         ]
       },
       "Human Resource Management": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSBA_HRM_2020-2021_Curricula_June222020.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -96,8 +108,8 @@
         ]
       },
       "Legal Management": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSBA_LEGAL_2020-2021_Curricula_June222020.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -109,8 +121,8 @@
         ]
       },
       "Marketing Management": {
-        "url": "https://www.hau.edu.ph/programs/sba/pdf/BSBA_Marketing_2020-2021_Curricula_June%20222020.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-business-and-accountancy/1",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -125,8 +137,8 @@
     },
     "Aeronautical Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/BSAeronautical2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/4",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -142,8 +154,8 @@
     },
     "Architecture": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/Architecture2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/5",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -161,8 +173,8 @@
     },
     "Civil Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/CE2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/6",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -178,8 +190,8 @@
     },
     "Computer Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/CompEng2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/7",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -194,8 +206,8 @@
     },
     "Electrical Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/EE2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/9",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -211,8 +223,8 @@
     },
     "Electronics Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/ELECENG2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/8",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -228,8 +240,8 @@
     },
     "Industrial Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/IE2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/10",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -245,8 +257,8 @@
     },
     "Mechanical Engineering": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sea/pdf/ME2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-engineering-and-architecture/11",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -261,9 +273,23 @@
       }
     },
     "Computer Science": {
-      "": {
-        "url": "https://www.hau.edu.ph/programs/SoC/pdf/BSCS-2018-2019-Amended_Curriculum_11May2020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+      "Artificial Intelligence": {
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/46",
+        "label": "HAU curriculum · 2026–27",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "41",
+          "42"
+        ]
+      },
+      "General": {
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/46",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -278,8 +304,8 @@
     },
     "Cybersecurity": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/SoC/pdf/BSCyberSec_2020-2021.pdf",
-        "label": "Archived curriculum · 2020-2021",
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/78",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -294,8 +320,8 @@
     },
     "Entertainment and Multimedia Computing": {
       "Digital Animation": {
-        "url": "https://www.hau.edu.ph/programs/SoC/pdf/BSEMC-2018-2019-Amended_Curriculum_11May2020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/45",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -310,8 +336,8 @@
     },
     "Information Technology": {
       "Network Administration": {
-        "url": "https://www.hau.edu.ph/programs/SoC/pdf/BSIT-NW-2018-2019-Amended_Curriculum_11May2020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/44",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -324,8 +350,8 @@
         ]
       },
       "Web Development": {
-        "url": "https://www.hau.edu.ph/programs/SoC/pdf/BSIT-WD-2018-2019-Amended_Curriculum_11-May-2020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-computing/44",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -339,30 +365,119 @@
       }
     },
     "Hospitality Management": {
-      "": {
+      "Accommodations and Lodging Operations": {
         "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27",
-        "label": "Program page · no verified schedule",
-        "terms": []
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
+      },
+      "Culinary Arts and Kitchen Operations": {
+        "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
+      },
+      "Restaurant and Food Service Operations": {
+        "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/27",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
       }
     },
     "Tourism Management": {
-      "": {
+      "Destination Management": {
         "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30",
-        "label": "Program page · no verified schedule",
-        "terms": []
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
+      },
+      "Travel and Tour Operations": {
+        "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
+      },
+      "Events Management": {
+        "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/30",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S",
+          "41",
+          "42"
+        ]
       }
     },
     "International Gastronomy": {
       "": {
         "url": "https://www.hau.edu.ph/programs/school-of-hospitality-and-tourism-management/87",
-        "label": "Program page · no verified schedule",
-        "terms": []
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "1S",
+          "21",
+          "22",
+          "2S",
+          "31",
+          "32"
+        ]
       }
     },
     "Communication": {
       "": {
-        "url": "https://drive.google.com/file/d/1iHSbFfB003PendFHVwZbLFRFbOVCLKHY/view?usp=sharing",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-arts-and-sciences/14",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -377,8 +492,36 @@
     },
     "Psychology": {
       "Bachelor of Science in Psychology": {
-        "url": "https://drive.google.com/file/d/1mUYvQqzkjFXbdLc0NwaSgDtDVjXuR2R4/view?usp=sharing",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-arts-and-sciences/15",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S"
+        ]
+      },
+      "Bachelor of Arts in Psychology": {
+        "url": "https://www.hau.edu.ph/programs/school-of-arts-and-sciences/85",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "3S"
+        ]
+      }
+    },
+    "Elementary Education": {
+      "": {
+        "url": "https://www.hau.edu.ph/programs/school-of-education/20",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -389,35 +532,28 @@
           "41",
           "42"
         ]
-      },
-      "Bachelor of Arts in Psychology": {
-        "url": "https://www.hau.edu.ph/programs/school-of-arts-and-sciences/15",
-        "label": "Program page · no verified schedule",
-        "terms": []
-      }
-    },
-    "Elementary Education": {
-      "": {
-        "url": "https://www.hau.edu.ph/programs/school-of-education/20",
-        "label": "Course outlines · term unassigned",
-        "terms": [
-          "0U"
-        ]
       }
     },
     "Physical Education": {
       "": {
         "url": "https://www.hau.edu.ph/programs/school-of-education/22",
-        "label": "Course outlines · term unassigned",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
-          "0U"
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "41",
+          "42"
         ]
       }
     },
     "Secondary Education": {
       "English": {
-        "url": "https://www.hau.edu.ph/programs/sed/pdf/BSED-ENG_1st2ndyear_05252020.pdf",
-        "label": "Archived curriculum · 2020-2021 · amended 2018–19 plan",
+        "url": "https://www.hau.edu.ph/programs/school-of-education/23",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -430,8 +566,8 @@
         ]
       },
       "Mathematics": {
-        "url": "https://www.hau.edu.ph/programs/sed/pdf/BSED-MATH_1st2ndyear_05262020.pdf",
-        "label": "Archived curriculum · 2020-2021 · amended 2018–19 plan",
+        "url": "https://www.hau.edu.ph/programs/school-of-education/80",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -444,8 +580,8 @@
         ]
       },
       "Science": {
-        "url": "https://www.hau.edu.ph/programs/sed/pdf/BSED-SCI_1st2ndyear_06222020.pdf",
-        "label": "Archived curriculum · 2020-2021 · amended 2018–19 plan",
+        "url": "https://www.hau.edu.ph/programs/school-of-education/81",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -457,9 +593,37 @@
           "42"
         ]
       },
-      "Religious Education": {
-        "url": "https://www.hau.edu.ph/programs/sed/pdf/BSED-RelValEd_1st2ndyear_05262020.pdf",
-        "label": "Archived curriculum · 2020-2021 · Religious and Values Education · amended 2018–19 plan",
+      "Filipino": {
+        "url": "https://www.hau.edu.ph/programs/school-of-education/82",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "41",
+          "42"
+        ]
+      },
+      "Social Studies": {
+        "url": "https://www.hau.edu.ph/programs/school-of-education/83",
+        "label": "HAU curriculum · 2022–23",
+        "terms": [
+          "11",
+          "12",
+          "21",
+          "22",
+          "31",
+          "32",
+          "41",
+          "42"
+        ]
+      },
+      "Religious and Values Education": {
+        "url": "https://www.hau.edu.ph/programs/school-of-education/84",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -474,8 +638,8 @@
     },
     "Special Needs Education": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/sed/pdf/BSNED_1st2ndyear_06262020.pdf",
-        "label": "Archived curriculum · 2020-2021 · amended 2018–19 plan",
+        "url": "https://www.hau.edu.ph/programs/school-of-education/21",
+        "label": "HAU curriculum · 2020–21",
         "terms": [
           "11",
           "12",
@@ -490,8 +654,8 @@
     },
     "Medical Technology": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/snams/pdf/BS%20MedTech2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/33",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -506,8 +670,8 @@
     },
     "Nursing": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/snams/pdf/SNAMS_20182019_09242021.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/31",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -522,8 +686,8 @@
     },
     "Radiologic Technology": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/snams/pdf/BSRadTech2018.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/school-of-nursing-and-allied-medical-sciences/32",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -538,8 +702,8 @@
     },
     "Criminology": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/ccjef/pdf/BSCrim_06182020.pdf",
-        "label": "Archived curriculum · 2018-2019",
+        "url": "https://www.hau.edu.ph/programs/college-of-criminal-justice-education-and-forensics/72",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",
@@ -554,8 +718,8 @@
     },
     "Forensic Science": {
       "": {
-        "url": "https://www.hau.edu.ph/programs/ccjef/pdf/BSFS_06182020.pdf",
-        "label": "Archived curriculum · 2019-2020",
+        "url": "https://www.hau.edu.ph/programs/college-of-criminal-justice-education-and-forensics/73",
+        "label": "HAU curriculum · 2022–23",
         "terms": [
           "11",
           "12",

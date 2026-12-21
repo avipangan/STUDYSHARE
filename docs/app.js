@@ -14,9 +14,14 @@ const tracks=p=>p.tracks.length?p.tracks:['']
 const page=(title,body,narrow=false)=>{document.title=title+' · StudyShare';main.innerHTML=`<div class="wrap ${narrow?'narrow':''}"><h2>${esc(title)}</h2>${body}</div>`}
 window.onunhandledrejection=e=>alert(e.reason.message)
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
+const periods=['Prelims','Midterms','Finals','Whole semester']
+const periodNames=['All periods',...periods]
+function periodMatches(e,selected){
+ return selected==='All periods'||e.period===selected
+}
 function meta(r){
  const e=r.entry,p=e.place
- return `<span class="tag">${esc(e.type)}</span><h3>${esc(e.title)}</h3>${esc(e.subject)} · ${esc([p.program,p.track].filter(Boolean).join(' / '))}<p class="muted">${esc(e.author)} · ${r.date} · ${r.bytes?Math.ceil(r.bytes/1024)+' KB':e.items.length+' items'}</p>`
+ return `<span class="tag">${esc(e.type)}</span> <span class="tag">${esc(e.period||'Period unassigned')}</span><h3>${esc(e.title)}</h3>${esc(e.subject)} · ${esc([p.program,p.track].filter(Boolean).join(' / '))}<p class="muted">${esc(e.author)} · ${r.date} · ${r.bytes?Math.ceil(r.bytes/1024)+' KB':e.items.length+' items'}</p>`
 }
 function saveControl(id){
  const saved=Boolean(historyData[id]?.saved)
@@ -82,32 +87,50 @@ function subjects(){
 }
 function syncTerm(){
  const unassigned=$('#year').value==='Unassigned'
- for(const o of $('#term').options)o.disabled=unassigned!==(o.value==='Unassigned term')
+ const loc=place()
+ const offered=new Set(D.subjects.flatMap(s=>s.places.filter(a=>a.program===loc.program&&a.track===loc.track&&a.year===loc.year).map(a=>a.term)))
+ for(const o of $('#term').options){
+  o.disabled=unassigned!==(o.value==='Unassigned term')||(!$('#subjectName')&&offered.size>0&&!offered.has(o.value))
+ }
  if($('#term').selectedOptions[0]?.disabled)$('#term').value=Array.from($('#term').options).find(o=>!o.disabled)?.value
 }
-function library(name,t,y,term,subject){
+function library(name,t,y,term,subject,period){
  const p=P.find(a=>a.name===name)
  if(!p)return programs()
+ if(!tracks(p).includes(t))t=tracks(p)[0]
  theme(name)
  page(name,`<p>${logo(unit(name))} ${link('programs','HAU')} / ${link('programs/'+enc(unit(name).code),unit(name).name)} / ${esc(name)}</p>${reference(name,t??tracks(p)[0])}${locationFields(p,t,y,term)}<div id="folders"></div>`)
  syncTerm()
  $('.row').onchange=e=>{syncTerm();const a=place();location.hash=e.target.id==='program'?path(a.program):path(...Object.values(a))}
  const list=subjects(),base=path(...Object.values(place())),rows=s=>R.filter(r=>r.entry.subject===s)
  if(subject&&list.some(s=>s.name===subject)){
-  $('#folders').innerHTML=link(base,'← Subjects')+`<h3>${esc(subject)}</h3>${select('type','Resource type',['All',...types])}<div id="list"></div>`
-  const draw=()=>$('#list').innerHTML=cards(rows(subject).filter(r=>$('#type').value==='All'||r.entry.type===$('#type').value))
+  const selected=periodNames.includes(period)?period:'All periods'
+  const folder=base+'/'+enc(subject)
+  const materials=rows(subject)
+  const nav=periodNames.map(label=>{
+   const count=materials.filter(r=>periodMatches(r.entry,label)).length
+   return `<a href="#${folder}/${enc(label)}" ${label===selected?'aria-current="page"':''}>${label} <span>${count}</span></a>`
+  }).join('')
+  $('#folders').innerHTML=link(base,'← Subjects')+`<h3>${esc(subject)}</h3><div class="periods" role="navigation" aria-label="Exam period">${nav}</div><div class="row">${select('type','Resource type',['All',...types])}<div id="contribute"></div></div><div id="list"></div>`
+  const draw=()=>{
+   const type=$('#type').value
+   const visible=materials.filter(r=>periodMatches(r.entry,selected)&&(type==='All'||r.entry.type===type))
+   $('#list').innerHTML=visible.length?cards(visible):panel('No materials here yet.')
+   const args=[type==='All'?'Reviewer':type,...Object.values(place()),subject,selected]
+   $('#contribute').innerHTML=link('share/'+args.map(enc).join('/'),'Add a resource','btn')
+  }
   $('#type').onchange=draw;draw()
  }else $('#folders').innerHTML=list.length?folders(list,base,rows):panel('No subjects listed for this term yet. A moderator can add curriculum placements.')
 }
 function catalog(route,q=''){
  let type={flashcards:'Flashcards',quizzes:'Quiz'}[route]
- page(({reviewers:'Reviewers',quizzes:'Practice quizzes',flashcards:'Flashcards',search:'Search the library'})[route],`<div class="row">${link('share/'+(type||'Reviewer'),type==='Quiz'?'Create quiz':type?'Create deck':'Add a resource','btn')}</div><label>Search<input id="query" value="${esc(q)}"></label><details id="filters" ${innerWidth>760?'open':''}><summary>Filters</summary><div class="row">${select('program','Program',['All programs',...P.map(p=>p.name)])}${select('subject','Subject',['All subjects',...D.subjects.map(s=>s.name)])}${type?'':select('type','Type',['All types',...types.slice(0,route==='search'?5:3)])}</div></details><div id="results"></div>`)
+ page(({reviewers:'Reviewers',quizzes:'Practice quizzes',flashcards:'Flashcards',search:'Search the library'})[route],`<div class="row">${link('share/'+(type||'Reviewer'),type==='Quiz'?'Create quiz':type?'Create deck':'Add a resource','btn')}</div><label>Search<input id="query" value="${esc(q)}"></label><details id="filters" ${innerWidth>760?'open':''}><summary>Filters</summary><div class="row">${select("period","Exam period",periodNames)}${select('program','Program',['All programs',...P.map(p=>p.name)])}${select('subject','Subject',['All subjects',...D.subjects.map(s=>s.name)])}${type?'':select('type','Type',['All types',...types.slice(0,route==='search'?5:3)])}</div></details><div id="results"></div>`)
  function draw(){
   const q=$('#query').value.toLowerCase(),p=$('#program').value,s=$('#subject').value,k=type||$('#type').value
   theme(p)
   const hits=route==='search'&&q?D.subjects.filter(x=>x.name.toLowerCase().includes(q)&&(s==='All subjects'||s===x.name)).flatMap(x=>x.places.filter(a=>p==='All programs'||a.program===p).map(a=>link(path(a.program,a.track,a.year,a.term,x.name),x.name+' · '+[a.program,a.track,a.year?'Year '+a.year:'',a.term].filter(Boolean).join(' / '),'unit'))):[]
   const matches=route==='search'&&q?P.filter(x=>[x.name,...x.tracks,unit(x.name).code,unit(x.name).name].join(' ').toLowerCase().includes(q)).map(x=>link(path(x.name),x.name,'unit')).join(''):''
-  $('#results').innerHTML=grid(matches)+(hits.length?`<h3>Subject folders (${hits.length})</h3>${grid(hits.join(''))}<h3>Resources</h3>`:'')+cards(R.filter(({entry:e})=>(p==='All programs'||e.place.program===p||D.subjects.find(x=>x.name===e.subject)?.places.some(x=>x.program===p))&&(s==='All subjects'||e.subject===s)&&(k==='All types'||k===e.type)&&(route!=='reviewers'||types.indexOf(e.type)<3)&&[e.title,e.description,e.author,e.subject,e.place.program,e.place.track,unit(e.place.program).code].join(' ').toLowerCase().includes(q)))
+  $('#results').innerHTML=grid(matches)+(hits.length?`<h3>Subject folders (${hits.length})</h3>${grid(hits.join(''))}<h3>Resources</h3>`:'')+cards(R.filter(({entry:e})=>periodMatches(e,$('#period').value)&&(p==='All programs'||e.place.program===p||D.subjects.find(x=>x.name===e.subject)?.places.some(x=>x.program===p))&&(s==='All subjects'||e.subject===s)&&(k==='All types'||k===e.type)&&(route!=='reviewers'||types.indexOf(e.type)<3)&&[e.title,e.description,e.author,e.subject,e.period,e.place.program,e.place.track,unit(e.place.program).code].join(' ').toLowerCase().includes(q)))
  }
  $('#query').oninput=$('#filters').onchange=draw;draw()
 }
@@ -118,12 +141,14 @@ function bindPlace(draw){
  }
  syncTerm();draw()
 }
-function share(type){
- page('Add a resource',`<p>Materials stay in this browser only. Clearing site data removes them. Keep a separate copy of important files.</p><form id="submission" class="panel">${select('type','Resource type',types,type)}<div id="where">${locationFields()}</div><div id="subjectBox"></div>${field('author','Contributor display name (self-reported)',80)}${field('title','Title')}<label>Description<textarea required maxlength="1500" id="description"></textarea></label><div id="editor"></div><label><input type="checkbox" required> I own this work or have permission to share it. It contains no restricted exam material.</label><button id="submit">Save in this browser</button></form>`,true)
+function share(type,name,t,y,term,subject,period){
+ const program=P.find(p=>p.name===name)||P[0]
+ page('Add a resource',`<p>Materials stay in this browser only. Clearing site data removes them. Keep a separate copy of important files.</p><form id="submission" class="panel">${select('type','Resource type',types,type)}${select('period','Exam period',periods,periods.includes(period)?period:'Whole semester')}<div id="where">${locationFields(program,t,y,term)}</div><div id="subjectBox"></div>${field('author','Contributor display name (self-reported)',80)}${field('title','Title')}<label>Description<textarea required maxlength="1500" id="description"></textarea></label><div id="editor"></div><label><input type="checkbox" required> I own this work or have permission to share it. It contains no restricted exam material.</label><button id="submit">Save in this browser</button></form>`,true)
  bindPlace(()=>{
   theme(place().program)
   const names=subjects().map(s=>s.name)
   $('#subjectBox').innerHTML=reference(place().program,place().track)+(names.length?select('subject','Subject',names):panel('No subjects listed for this term. Choose another placement or ask the moderator to add a subject.'))
+  if(names.includes(subject))$('#subject').value=subject
   $('#submit').disabled=!names.length
  })
  function editor(){
@@ -148,7 +173,7 @@ function share(type){
    return {question:q.value.trim(),choices,answer:choices.length?choices[box.querySelector('select').value-1]:a.value.trim(),explanation:choices.length?a.value.trim():''}
   })
   const data=new FormData()
-  data.append('payload',JSON.stringify({...Object.fromEntries(['type','author','title','description','subject'].map(k=>[k,$('#'+k).value.trim()])),permission:true,place:place(),items}))
+  data.append('payload',JSON.stringify({...Object.fromEntries(['type','period','author','title','description','subject'].map(k=>[k,$('#'+k).value.trim()])),permission:true,place:place(),items}))
   if($('#file'))data.append('file',$('#file').files[0])
   $('#submit').disabled=true
   try{const id=await api('submit',data);location.hash='resource/'+id}
@@ -223,7 +248,7 @@ async function route(){
    return panel(link('resource/'+r.id,r.entry.title)+' · '+(s.done?'Completed':'In progress')+(s.score!=null?' · '+s.score+'/'+r.entry.items.length:''))
   }).join('')||link('programs','Browse programs →')))
  }
- case 'about':return page('About StudyShare',panel(`<h3>Study smarter. Learn together.</h3><p>StudyShare is an independent student project for Holy Angel University students. It has no university endorsement. Our goal is to make peer-created materials easy to find and study across programs.</p><p>Contribute original or permitted work, credit your sources and keep private information and restricted exams out of submissions. Contributor names are self-reported. The live edition saves your materials on this device. Shared submissions and moderation require the Java application. Verify study material against your course guidance.</p><h3>Academic sources</h3><p>Department marks are from HAU. Archived subjects are linked to their sources in each program. Elective options may vary by cohort.</p>${Object.entries(sources.units).map(([code,url])=>`<a href="${url}">${esc(code)}</a>`).join(' · ')}<h3>Campus photography</h3><p><a href="https://commons.wikimedia.org/wiki/File:Holy_Angel_University_Main_Building_(Santo_Rosario,_Angeles,_Pampanga;_05-27-2023).jpg">Main Building by Patrickroque01</a>, cropped for display under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><a href="https://commons.wikimedia.org/wiki/File:Fountain_at_the_Holy_Angel_University_in_Angeles_City,_Pampanga,_Philippines_(2).jpg">Campus fountain by Pancit Canton Media</a> (CC0).`),true)
+ case 'about':return page('About StudyShare',panel(`<h3>Study smarter. Learn together.</h3><p>StudyShare is an independent student project for Holy Angel University students. It has no university endorsement. Our goal is to make peer-created materials easy to find and study across programs.</p><p>Contribute original or permitted work, credit your sources and keep private information and restricted exams out of submissions. Contributor names are self-reported. The live edition saves your materials on this device. Shared submissions and moderation require the Java application. Verify study material against your course guidance.</p><h3>Academic sources</h3><p>Department marks are from HAU. Each program links to its HAU source and shows the effective year where available. Exam periods organize student materials. They do not define official exam coverage. Elective options may vary by cohort.</p>${Object.entries(sources.units).map(([code,url])=>`<a href="${url}">${esc(code)}</a>`).join(' · ')}<h3>Campus photography</h3><p><a href="https://commons.wikimedia.org/wiki/File:Holy_Angel_University_Main_Building_(Santo_Rosario,_Angeles,_Pampanga;_05-27-2023).jpg">Main Building by Patrickroque01</a>, cropped for display under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><a href="https://commons.wikimedia.org/wiki/File:Fountain_at_the_Holy_Angel_University_in_Angeles_City,_Pampanga,_Philippines_(2).jpg">Campus fountain by Pancit Canton Media</a> (CC0).`),true)
  default:document.title='StudyShare';home()
  }
 }

@@ -90,3 +90,11 @@ section :focus-visible{outline:3px solid #fed353}
 .bookmark[aria-pressed=true]{background:#fed353;color:#231f20}
 .panel>.bookmark{float:right}
 @media(max-width:760px){.file-row{align-items:flex-start;flex-direction:column}.folder,.file-row{padding:15px;gap:12px}.folder svg{width:24px}.folder span{max-width:65px}.bookmark{padding:10px 14px}}
+
+.periods{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.periods a{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--edge);background:white;padding:11px 16px;border-radius:14px}
+.periods a span{background:#0001;border-radius:30px;min-width:24px;text-align:center;font-size:14px}
+main .periods a[aria-current]{background:color-mix(in srgb,var(--c),black 26%);color:white;border-color:transparent}
+.periods a[aria-current] span{background:#ffffff24}
+#folders .row label{max-width:340px}
+@media(max-width:640px){.periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.periods a{padding:10px;font-size:14px;gap:3px}.periods a:first-child{grid-column:1/-1}}
