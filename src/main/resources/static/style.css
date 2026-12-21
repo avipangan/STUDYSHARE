@@ -98,3 +98,11 @@ main .periods a[aria-current]{background:color-mix(in srgb,var(--c),black 26%);c
 .periods a[aria-current] span{background:#ffffff24}
 #folders .row label{max-width:340px}
 @media(max-width:640px){.periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.periods a{padding:10px;font-size:14px;gap:3px}.periods a:first-child{grid-column:1/-1}}
+.manage{margin:16px 0}
+.danger{background:#fff0ee;color:#95261d;border:1px solid #edc4bf}
+#adminTabs button{padding:12px 16px}
+#manager .panel h3{font-size:25px}
+#manager .panel>p{margin:8px 0}
+#manager .panel>.tag{margin-top:6px}
+#manager input,#manager select,#submission select{min-width:0;max-width:100%}
+#manager summary{overflow-wrap:anywhere}

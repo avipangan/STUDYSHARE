@@ -148,19 +148,45 @@ function bindPlace(draw){
  }
  syncTerm();draw()
 }
-function share(type,name,t,y,term,subject,period){
+function share(type,name,t,y,term,subject,period,editing){
+ if(typeof editing!=='object')editing=null
  const program=P.find(p=>p.name===name)||P[0]
- page('Share a resource',`<form id="submission" class="panel">${select('type','Resource type',types,type)}${select('period','Exam period',periods,periods.includes(period)?period:'Whole semester')}<div id="where">${locationFields(program,t,y,term)}</div><div id="subjectBox"></div>${field('author','Contributor display name (self-reported)',80)}${field('title','Title')}<label>Description<textarea required maxlength="1500" id="description"></textarea></label><div id="editor"></div><label><input type="checkbox" required> I own this work or have permission to share it. It contains no restricted exam material.</label><button id="submit">Submit for review</button></form>`,true)
+ page(editing?'Edit or move resource':'Share a resource',`<form id="submission" class="panel">${select('type','Resource type',types,type)}${select('period','Exam period',periods,periods.includes(period)?period:'Whole semester')}<div id="where">${locationFields(program,t,y,term)}</div><div id="subjectBox"></div>${field('author','Contributor display name (self-reported)',80)}${field('title','Title')}<label>Description<textarea required maxlength="1500" id="description"></textarea></label><div id="editor"></div><label><input type="checkbox" required> I own this work or have permission to share it. It contains no restricted exam material.</label><button id="submit">Submit for review</button></form>`,true)
+ if(editing){
+  const e=editing.entry
+  $('#submission').insertAdjacentHTML('afterbegin',`<p><b>${esc(editing.status)} · #${editing.id}</b><br>${esc(locationName(e.place))} · ${esc(e.subject)} · ${esc(e.period||'Period unassigned')}</p><p>Saving keeps the current approval status. Changes to approved materials are public immediately.</p>`)
+  $('#submission input[type=checkbox]').closest('label').remove()
+  $('#submit').textContent='Save changes'
+  $('#submit').insertAdjacentHTML('afterend',' '+btn('cancelEdit','Cancel','soft'))
+  $('#cancelEdit').onclick=workspace
+  for(const k of ['author','description','title'])$('#'+k).value=e[k]
+  if(editing.bytes)$('#type').innerHTML=opts(types.slice(0,3),e.type)
+  else $('#type').disabled=true
+  if(!e.period)$('#period').innerHTML=opts(['Period unassigned',...periods],'Period unassigned')
+ }
  bindPlace(()=>{
   theme(place().program)
   const names=subjects().map(s=>s.name)
   $('#subjectBox').innerHTML=reference(place().program,place().track)+(names.length?select('subject','Subject',names):panel('No subjects listed for this term. Choose another placement or ask the moderator to add a subject.'))
   if(names.includes(subject))$('#subject').value=subject
+  else if(editing&&names.length){
+   $('#subject').insertAdjacentHTML('afterbegin','<option value="">Choose the new subject</option>')
+   $('#subject').value=''
+   $('#subject').required=true
+  }
   $('#submit').disabled=!names.length
  })
  function editor(){
   const t=$('#type').value
-  if(types.indexOf(t)<3){$('#editor').innerHTML='<label>PDF · maximum 10 MB<input type="file" required id="file" accept="application/pdf,.pdf"></label>';return}
+  if(types.indexOf(t)<3){
+   if(editing&&!['Approved','Pending'].includes(editing.status)){
+    $('#editor').textContent='Review closed. Only the file details and location can be changed.'
+    return
+   }
+   const keep=!!editing
+   $('#editor').innerHTML=`<label>${keep?'Replace PDF (optional)':'PDF'} · maximum 10 MB<input type="file" ${keep?'':'required'} id="file" accept="application/pdf,.pdf"></label>`
+   return
+  }
   const quiz=t==='Quiz'
   $('#editor').innerHTML='<div id="items"></div>'+btn('add',quiz?'Add question':'Add card','soft')
   function add(){
@@ -172,7 +198,19 @@ function share(type,name,t,y,term,subject,period){
   }
   $('#add').onclick=add;add()
  }
- $('#type').onchange=editor;editor()
+ if(!editing)$('#type').onchange=editor
+ editor()
+ if(editing&&!editing.bytes)editing.entry.items.forEach((item,i)=>{
+  if(i)$('#add').click()
+  const box=$('#items').lastElementChild
+  const [q,a]=box.querySelectorAll('textarea')
+  q.value=item.question
+  a.value=type==='Quiz'?item.explanation:item.answer
+  if(type==='Quiz'){
+   box.querySelectorAll('input').forEach((input,j)=>input.value=item.choices[j])
+   box.querySelector('select').value=item.choices.indexOf(item.answer)+1
+  }
+ })
  $('#submission').onsubmit=async e=>{
   e.preventDefault()
   const items=Array.from(document.querySelectorAll('fieldset'),box=>{
@@ -180,10 +218,17 @@ function share(type,name,t,y,term,subject,period){
    return {question:q.value.trim(),choices,answer:choices.length?choices[box.querySelector('select').value-1]:a.value.trim(),explanation:choices.length?a.value.trim():''}
   })
   const data=new FormData()
-  data.append('payload',JSON.stringify({...Object.fromEntries(['type','period','author','title','description','subject'].map(k=>[k,$('#'+k).value.trim()])),permission:true,place:place(),items}))
-  if($('#file'))data.append('file',$('#file').files[0])
+  data.append('payload',JSON.stringify({...Object.fromEntries(['type','author','title','description','subject'].map(k=>[k,$('#'+k).value.trim()])),period:$('#period').value==='Period unassigned'?null:$('#period').value,permission:true,place:place(),items}))
+  if($('#file')?.files.length)data.append('file',$('#file').files[0])
   $('#submit').disabled=true
-  try{await api('submit',data);page('Submitted for review',panel('Pending moderator approval. Your resource will appear in the library once approved.<p>'+link('home','Return home')+'</p>'));scrollTo(0,0)}
+  try{
+   if(editing){
+    if(!confirm('Save “'+$('#title').value+'” to '+locationName(place())+' / '+$('#subject').value+' / '+$('#period').value+'?'+($('#file')?.files.length?' The current PDF will be replaced.':'')))return
+    data.append('revision',editing.revision)
+    await api('admin/'+editing.id+'/edit',data)
+    return workspace()
+   }
+   await api('submit',data);page('Submitted for review',panel('Pending moderator approval. Your resource will appear in the library once approved.<p>'+link('home','Return home')+'</p>'));scrollTo(0,0)}
   finally{if($('#submit'))$('#submit').disabled=false}
  }
 }
@@ -202,6 +247,11 @@ function resource(id){
   $('#done').onclick=()=>{state.done=!state.done;save();resource(id)}
   return
  }
+ const content=r.studyVersion
+ if((state.content&&state.content!==content)||(state.order&&state.order.length!==n)){
+  delete state.order;delete state.index;delete state.answers;delete state.score;state.done=false
+ }
+ state.content=content
  const quiz=e.type==='Quiz'
  let order=state.order??items.map((_,i)=>i),index=state.index||0,answers=state.answers??{}
  function restart(){state.done=false;state.score=null;answers={};index=0;draw()}
@@ -234,34 +284,117 @@ function resource(id){
  }
  draw()
 }
+const locationName=p=>[p.program,p.track,p.year?'Year '+p.year:'',p.term].filter(Boolean).join(' / ')
+const samePlace=(a,b)=>['program','track','year','term'].every(k=>a[k]===b[k])
+const adminState={tab:'Pending',query:'',school:'All programs',period:'All periods',place:null}
+async function workspace(){
+ theme('')
+ scrollTo(0,0)
+ D=await api('directory')
+ P=D.units.flatMap(u=>u.programs).filter(p=>!p.archived)
+ await moderate()
+}
+function subjectEditor(subject,from,count){
+ const p=P.find(x=>x.name===from.program)
+ page('Edit or move subject',panel(`<p>${esc(locationName(from))}</p><p>Changes apply to this placement and its ${count} linked resources, including Trash. Other placements stay unchanged.</p>${field('subjectName','Subject code and title',300)}<h3>Destination</h3><div id="where">${locationFields(p,from.track,from.year,from.term)}</div><div class="actions">${btn('saveSubject','Save changes')}${btn('cancel','Cancel','soft')}${btn('deleteSubject','Delete placement','danger')}</div><p class="muted">${count?'Move linked resources first to enable deletion. Restore or permanently remove linked items in Trash.':'Deleting removes only this placement.'}</p>`),true)
+ scrollTo(0,0)
+ $('#subjectName').value=subject.name
+ bindPlace(()=>theme(place().program))
+ $('#cancel').onclick=workspace
+ $('#deleteSubject').disabled=count>0
+ async function apply(remove){
+  const destination=place(),newName=$('#subjectName').value.trim()
+  const message=remove?'Delete '+subject.name+' from '+locationName(from)+'?':'Save “'+newName+'” in '+locationName(destination)+' with '+count+' linked resources?'
+  if(!remove&&newName!==subject.name&&D.subjects.some(x=>x.name===newName)&&!confirm('This name already exists. Link this placement to the shared subject? Students in its other placements will see the same resources.'))return
+  if(!confirm(message))return
+  await api('admin/subject',{name:subject.name,from,newName,destination,expected:count,remove})
+  adminState.place=remove?from:destination
+  adminState.query=''
+  await workspace()
+ }
+ $('#saveSubject').onclick=()=>apply(false)
+ $('#deleteSubject').onclick=()=>apply(true)
+}
 async function moderate(){
  const rows=await api('admin/list')
- rows.sort((a,b)=>[a.entry.place.program,a.entry.subject,a.entry.period,a.entry.type].join('/').localeCompare([b.entry.place.program,b.entry.subject,b.entry.period,b.entry.type].join('/')))
- page('Moderator workspace',`<div class="row">Check relevance, accuracy, duplicates, permission and academic integrity.<a href="/logout">Sign out</a></div>
- <details><summary>Academic directory</summary><div id="where">${locationFields()}</div>
- ${field('subjectName','Subject name · use the same name to link an existing subject')}<datalist id="names">${opts(D.subjects.map(s=>s.name))}</datalist>
- ${btn('create','Add placement')}<div id="placements"></div>
- <details><summary>Edit programs, tracks and terms</summary><p>Set archived to true to retire a program. Keep existing placements with submissions.</p><textarea aria-label="Directory JSON" style="height:400px">${esc(JSON.stringify(D,null,2))}</textarea>${btn('update','Save directory')}</details></details>
- <h3>Pending review</h3><div id="pending"></div><details><summary>Review history</summary>${rows.filter(r=>r.status!=='Pending').map(r=>panel(meta(r)+esc(r.status)+' '+esc(r.reason))).join('')}</details>`,true)
- $('#subjectName').setAttribute('list','names')
- bindPlace(()=>$('#placements').innerHTML='<p>Listed here · '+(subjects().map(s=>esc(s.name)).join(', ')||'None yet')+'</p>')
- async function save(d){await api('admin/directory',d);location.reload()}
- $('#update').onclick=()=>save(JSON.parse($('textarea').value))
- $('#create').onclick=()=>{
-  let name=$('#subjectName').value.trim(),d=structuredClone(D),s=d.subjects.find(x=>x.name===name)
-  if(!s){s={name,places:[]};d.subjects.push(s)}
-  if(!subjects().some(x=>x.name===name))s.places.push(place())
-  return save(d)
+ const state=adminState
+ const tabs=['Pending','Resources','Subjects','Trash']
+ const total=tab=>rows.filter(r=>tab==='Trash'?r.deleted:!r.deleted&&(tab==='Resources'||r.status==='Pending')).length
+ page('Moderator workspace',`<div class="row"><span class="muted">Manage shared materials and academic folders.</span><a href="/logout">Sign out</a></div><div class="periods" id="adminTabs">${tabs.map(tab=>`<button class="${state.tab===tab?'':'soft'}" aria-pressed="${state.tab===tab}" type="button" value="${tab}">${tab} ${tab==='Subjects'?'':'('+total(tab)+')'}</button>`).join('')}</div><div id="manager"></div>`,true)
+ $('#adminTabs').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return
+  Object.assign(state,{tab:e.target.value,query:'',school:'All programs',period:'All periods'})
+  moderate()
  }
- for(const r of rows.filter(r=>r.status==='Pending')){
-  const el=document.createElement('article'),e=r.entry
-  el.className='panel'
-  el.innerHTML=meta(r)+`${e.place.year?'Year '+e.place.year+' ·':''} ${esc(e.place.term)}<p>${esc(e.description)}</p>`+(r.bytes?`<a target="_blank" href="/admin/pdf/${r.id}">Inspect PDF ↗</a>`:e.items.map(x=>panel([x.question,...x.choices,'Answer — '+x.answer,x.explanation].map(esc).join('<br>'))).join(''))+
-   '<label>Decision reason<input maxlength="1000"></label><div class="actions">'+['Approved','Changes requested','Rejected'].map((v,i)=>`<button value="${v}">${['Approve','Request changes','Reject'][i]}</button>`).join('')+'</div>'
-  el.onclick=async ev=>{if(ev.target.tagName==='BUTTON'){await api('admin/'+r.id+'/decision',{status:ev.target.value,reason:el.querySelector('input').value});location.reload()}}
-  $('#pending').append(el)
+ if(state.tab==='Subjects'){
+  const a=state.place,p=P.find(x=>x.name===a?.program)||P[0]
+  $('#manager').innerHTML=`<h3>Subject folders</h3><div id="where">${locationFields(p,a?.track,a?.year,a?.term)}</div>
+   <details><summary>Add a subject or link an existing one</summary>${field('subjectName','Subject name',300)}<datalist id="names">${opts(D.subjects.map(s=>s.name))}</datalist>${btn('create','Add placement')}</details>
+   <div id="placements"></div>
+   <details><summary>Advanced directory settings</summary><p>Archive retired programs and keep existing placements with submissions.</p><textarea aria-label="Directory JSON" style="height:400px">${esc(JSON.stringify(D,null,2))}</textarea>${btn('update','Save directory')}</details>`
+  $('#subjectName').setAttribute('list','names')
+  bindPlace(()=>{
+   const from=place(),list=subjects()
+   state.place=from
+   $('#placements').innerHTML=list.length?'<div class="stack"></div>':panel('No subjects here yet.')
+   for(const s of list){
+    const count=rows.filter(r=>r.entry.subject===s.name&&samePlace(r.entry.place,from)).length
+    const el=document.createElement('article')
+    el.className='file-row'
+    el.innerHTML=`<div><b>${esc(s.name)}</b><div class="muted">${count} linked here · ${s.places.length} placements</div></div><button class="soft">Edit / Move</button>`
+    el.querySelector('button').onclick=()=>subjectEditor(s,from,count)
+    $('#placements .stack').append(el)
+   }
+  })
+  async function save(d){await api('admin/directory',d);await workspace()}
+  $('#update').onclick=()=>save(JSON.parse($('textarea').value))
+  $('#create').onclick=()=>{
+   const name=$('#subjectName').value.trim(),d=structuredClone(D)
+   let s=d.subjects.find(x=>x.name===name)
+   if(!s){s={name,places:[]};d.subjects.push(s)}
+   if(!subjects().some(x=>x.name===name))s.places.push(place())
+   return save(d)
+  }
+  return
  }
- if(!$('#pending').children.length)$('#pending').textContent='No pending submissions.'
+ const trash=state.tab==='Trash'
+ $('#manager').innerHTML=`<h3>${trash?'Trash':state.tab==='Pending'?'Pending review':'All resources'}</h3>${trash?'<p>Deleted materials stay private and use storage until permanently deleted.</p>':''}
+  <label>Search materials<input id="find" type="search" placeholder="Title, contributor, subject or status" value="${esc(state.query)}"></label>
+  <div class="row">${select('program','Program',['All programs',...P.map(x=>x.name)],state.school)}${select('period','Exam period',periodNames,state.period)}</div><div id="pending"></div>`
+ function draw(){
+  const q=$('#find').value.toLowerCase().trim()
+  Object.assign(state,{query:$('#find').value,school:$('#program').value,period:$('#period').value})
+  $('#pending').replaceChildren()
+  for(const r of rows){
+   const e=r.entry,l=locationName(e.place)
+   if(r.deleted!==trash||state.tab==='Pending'&&r.status!=='Pending'||state.school!=='All programs'&&state.school!==e.place.program||!periodMatches(e,state.period)||![r.status,e.title,e.author,e.type,e.subject,l].join(' ').toLowerCase().includes(q))continue
+   const el=document.createElement('article')
+   el.className='panel'
+   const preview=r.bytes?(r.status==='Pending'||r.status==='Approved'?`<a target="_blank" rel="noopener" href="/admin/pdf/${r.id}">Inspect PDF ↗</a>`:'PDF cleared after review'):e.items.map(x=>panel([x.question,...x.choices,'Answer — '+x.answer,x.explanation].map(esc).join('<br>'))).join('')
+   el.innerHTML=`<b>${esc(r.status)} · #${r.id}</b><p>${esc(l)}</p>${meta(r)}<p>${esc(e.description)}</p>${esc(r.reason)}
+    ${trash?'':r.bytes?preview:'<details><summary>Review content</summary>'+preview+'</details>'}
+    <div class="actions manage">${trash?'<button value="restore">Restore</button><button class="danger" value="purge">Delete permanently</button>':'<button class="soft" value="edit">Edit / Move</button><button class="danger" value="delete">Move to Trash</button>'}</div>
+    ${!trash&&r.status==='Pending'?'<label>Decision reason<input maxlength="1000"></label><div class="actions"><button value="Approved">Approve</button><button class="soft" value="Changes requested">Request changes</button><button class="soft" value="Rejected">Reject</button></div>':''}`
+   el.onclick=async ev=>{
+    if(ev.target.tagName!=='BUTTON')return
+    const action=ev.target.value
+    if(action==='edit'){
+     scrollTo(0,0)
+     return share(e.type,e.place.program,e.place.track,e.place.year,e.place.term,e.subject,e.period,r)
+    }
+    if(['delete','restore','purge'].includes(action)){
+     const prompt={delete:'Move to Trash and hide from the library',restore:'Restore with status '+r.status,purge:'Permanently delete this resource and its file? This cannot be undone'}[action]
+     if(!confirm(prompt+' — '+e.title+' ('+e.subject+')?'))return
+     await api('admin/'+r.id+'/trash',{action,revision:r.revision})
+    }else await api('admin/'+r.id+'/decision',{status:action,revision:r.revision,reason:el.querySelector('input').value})
+    await workspace()
+   }
+   $('#pending').append(el)
+  }
+  if(!$('#pending').children.length)$('#pending').textContent=state.tab==='Pending'&&!q?'No pending submissions.':'No matching materials.'
+ }
+ $('#find').oninput=$('#program').onchange=$('#period').onchange=draw
+ draw()
 }
 async function route(){
  $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')
@@ -274,7 +407,7 @@ async function route(){
  case 'programs':return programs(...args)
  case 'library':return library(...args)
  case 'resource':return resource(...args)
- case 'share':return share(...args)
+ case 'share':return share(...args.slice(0,7))
  case 'moderate':return moderate()
  case 'study':{
   const saved=R.filter(r=>historyData[r.id]?.saved)

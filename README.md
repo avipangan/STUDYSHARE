@@ -13,9 +13,12 @@ In VS Code, open the project folder and choose Terminal → Run Task → Start S
 ## First session
 
 1. Open Moderator in the footer. Sign in as `moderator` using the random password printed in the startup terminal. The password changes each launch unless you set STUDY_PASSWORD in the server environment. Sign out after review.
-2. In Academic directory, choose program, track, year and term. Add a subject using its curriculum name. Reuse that exact name for shared subjects. Use distinct codes for unrelated courses with similar names. See [HAU sources](SOURCES.md) for historical curricula, unassigned courses and coverage gaps. Empty terms are placeholders. Check your cohort before using the material for course planning.
+2. In Moderator → Subjects, choose program, track, year and term. Add a subject using its curriculum name. Reuse that exact name for shared subjects. Use distinct codes for unrelated courses with similar names. See [HAU sources](SOURCES.md) for historical curricula, unassigned courses and coverage gaps. Empty terms are placeholders. Check your cohort before using the material for course planning.
 3. Share a Resource accepts one PDF up to 10 MB or a structured quiz or deck. Only the moderator sees pending submissions. Decisions and reasons are stored in review history. Change requests require manual follow-up. Contributors have no accounts.
-4. Open approved content from the corresponding subject or global library. My Study stores progress in this browser only.
+4. From Pending or Resources, choose Edit / Move to correct details, replace a PDF, edit cards or quiz questions, or change the destination and exam period. Approved edits are visible immediately. Closed reviews allow metadata changes only for PDFs.
+5. Subjects → Edit / Move renames or moves one placement and carries its linked resources, including Trash. Other placements keep their names. Only empty placements can be deleted.
+6. Move to Trash hides a resource and its PDF. Restore returns it to its previous review status. Permanent deletion removes the resource and its review history. Trash counts toward storage until purged.
+7. Open approved content from the corresponding subject or global library. My Study stores progress in this browser only.
 
 ## Storage and limits
 
