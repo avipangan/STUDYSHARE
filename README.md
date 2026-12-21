@@ -1,6 +1,8 @@
 # StudyShare
 
-Independent student project for Holy Angel University students. The app runs on this Mac only.
+Independent student project for Holy Angel University students. [Open StudyShare](https://avipangan.github.io/STUDYSHARE/)
+
+The GitHub Pages edition in docs/ includes the directory and personal study tools. It stores your files and progress only in your browser. The Spring Boot version below adds a shared library, submissions and moderator review.
 
 ## Start on macOS
 

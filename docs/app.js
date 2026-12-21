@@ -1,0 +1,205 @@
+const $=s=>document.querySelector(s), main=$('main')
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const enc=encodeURIComponent, link=(url,label,cls='')=>`<a class="${cls}" href="#${url}">${esc(label)}</a>`
+const opts=(values,current)=>values.map(v=>`<option ${v===current?'selected':''}>${esc(v)}</option>`).join('')
+const select=(id,label,values,current)=>`<label>${label}<select id="${id}">${opts(values,current)}</select></label>`
+const field=(id,label,max=140)=>`<label>${label}<input id="${id}" required maxlength="${max}"></label>`
+const btn=(id,label,cls='')=>`<button type="button" id="${id}" class="${cls}">${label}</button>`
+const grid=s=>'<div class="grid">'+s+'</div>', panel=s=>'<div class="panel">'+s+'</div>'
+const types=['Reviewer','Notes','Study guide','Flashcards','Quiz']
+let D,R,P,sources,historyData=JSON.parse(localStorage.studyshare||'{}')
+const unit=p=>D.units.find(u=>u.programs.some(a=>a.name===p))
+const theme=p=>main.style.setProperty('--c',unit(p)?.color||'#231f20')
+const tracks=p=>p.tracks.length?p.tracks:['']
+const page=(title,body,narrow=false)=>{document.title=title+' · StudyShare';main.innerHTML=`<div class="wrap ${narrow?'narrow':''}"><h2>${esc(title)}</h2>${body}</div>`}
+window.onunhandledrejection=e=>alert(e.reason.message)
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
+function meta(r){
+ const e=r.entry,p=e.place
+ return `<span class="tag">${esc(e.type)}</span><h3>${esc(e.title)}</h3>${esc(e.subject)} · ${esc([p.program,p.track].filter(Boolean).join(' / '))}<p class="muted">${esc(e.author)} · ${r.date} · ${r.bytes?Math.ceil(r.bytes/1024)+' KB':e.items.length+' items'}</p>`
+}
+function cards(rows){
+ return rows.length?grid(rows.map(r=>`<article class="panel" style="--c:${unit(r.entry.place.program).color}">${meta(r)}${link('resource/'+r.id,'Details →')} ${r.bytes?` · <a target="_blank" href="${pdfUrls.get(r.id)}">Preview</a> · <a href="${pdfUrls.get(r.id)}" download="StudyShare.pdf">Download</a>`:''}</article>`).join('')):panel('No saved materials here yet. '+link('share','Add a resource →'))
+}
+function logo(u){
+ return Object.hasOwn(sources.units,u.code)?`<img class="seal" src="./logos/${enc(u.code)}.png" alt="${esc(u.code)}">`:`<strong>${esc(u.code)}</strong>`
+}
+function reference(name,track){
+ const ref=sources.programs[name]?.[track]
+ if(!ref)return ''
+ return `<div class="source"><a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.label)} ↗</a> · ${ref.terms.length?'Confirm your cohort with HAU.':'Subject placements are awaiting verification.'}</div>`
+}
+function home(){
+ main.innerHTML=$('#landing').innerHTML
+ if(innerWidth<600)$('#search input').placeholder='Search the library'
+ $('#units').innerHTML=D.units.map(u=>`<a class="unit" style="--c:${u.color}" href="#programs/${enc(u.code)}">${logo(u)}${esc(u.name.replace(/^(School|College) of |^HAU /,''))}</a>`).join('')
+ if(R.length)$('#recent').innerHTML='<h3>Featured for study</h3>'+cards([...new Map([...R].reverse().map(r=>[r.entry.type,r])).values()].slice(0,3))+'<h3>Recently saved</h3>'+cards(R.slice(0,3))
+ $('#search').onsubmit=e=>{e.preventDefault();location.hash='search/'+enc($('#search input').value)}
+}
+const path=(...a)=>'library/'+a.map(enc).join('/')
+function programs(code='',query=''){
+ page('Schools and programs',`<div class="row"><label>Search<input id="query" value="${esc(query)}"></label>${select('school','Academic unit',['All units',...D.units.map(u=>u.code)],code)}</div><div id="results"></div>`)
+ function draw(){
+  let q=$('#query').value.toLowerCase(),school=$('#school').value
+  $('#results').innerHTML=D.units.filter(u=>school==='All units'||u.code===school).map(u=>{
+   let body=u.programs.filter(p=>!p.archived&&[u.name,u.code,p.name,...p.tracks].join(' ').toLowerCase().includes(q)).map(p=>link(path(p.name,tracks(p)[0]),p.name+' · '+R.filter(r=>r.entry.place.program===p.name).length+' resources')+p.tracks.map(t=>link(path(p.name,t),'↳ '+t)).join('')).join('')
+   return body?`<details style="--c:${u.color}" ${q||school===u.code?'open':''}><summary>${logo(u)}${esc(u.code)} · ${esc(u.name)}</summary>${body}</details>`:''
+  }).join('')||'No matching programs.'
+ }
+ $('#query').oninput=$('#school').onchange=draw;draw()
+}
+function locationFields(p=P[0],t=tracks(p)[0],year=p.years[0],term=p.terms[0]){
+ return `<div class="row">${select('program','Program',P.map(a=>a.name),p.name)}${p.tracks.length?select('track','Track',p.tracks,t):''}${select('year','Year',p.years.map(x=>x||'Unassigned'),+year||'Unassigned')}${select('term','Term',p.terms,term)}</div>`
+}
+const place=()=>({program:$('#program').value,track:$('#track')?.value||'',year:+$('#year').value||0,term:$('#term').value})
+function subjects(){
+ const loc=place()
+ return D.subjects.filter(s=>s.places.some(a=>Object.keys(a).every(k=>loc[k]===a[k])))
+}
+function syncTerm(){
+ const unassigned=$('#year').value==='Unassigned'
+ for(const o of $('#term').options)o.disabled=unassigned!==(o.value==='Unassigned term')
+ if($('#term').selectedOptions[0]?.disabled)$('#term').value=Array.from($('#term').options).find(o=>!o.disabled)?.value
+}
+function library(name,t,y,term,subject){
+ const p=P.find(a=>a.name===name)
+ if(!p)return programs()
+ theme(name)
+ page(name,`<p>${logo(unit(name))} ${link('programs','HAU')} / ${link('programs/'+enc(unit(name).code),unit(name).name)} / ${esc(name)}</p>${reference(name,t??tracks(p)[0])}${locationFields(p,t,y,term)}<div id="folders"></div>`)
+ syncTerm()
+ $('.row').onchange=e=>{syncTerm();const a=place();location.hash=e.target.id==='program'?path(a.program):path(...Object.values(a))}
+ const list=subjects(),base=path(...Object.values(place())),rows=s=>R.filter(r=>r.entry.subject===s)
+ if(subject&&list.some(s=>s.name===subject)){
+  $('#folders').innerHTML=link(base,'← Subjects')+`<h3>${esc(subject)}</h3>${select('type','Resource type',['All',...types])}<div id="list"></div>`
+  const draw=()=>$('#list').innerHTML=cards(rows(subject).filter(r=>$('#type').value==='All'||r.entry.type===$('#type').value))
+  $('#type').onchange=draw;draw()
+ }else $('#folders').innerHTML=list.length?grid(list.map(s=>link(base+'/'+enc(s.name),s.name+' · '+rows(s.name).length+' resources','unit')).join('')):panel('No subjects listed for this term yet. A moderator can add curriculum placements.')
+}
+function catalog(route,q=''){
+ let type={flashcards:'Flashcards',quizzes:'Quiz'}[route]
+ page(({reviewers:'Reviewers',quizzes:'Practice quizzes',flashcards:'Flashcards',search:'Search the library'})[route],`<div class="row">${link('share/'+(type||'Reviewer'),type==='Quiz'?'Create quiz':type?'Create deck':'Add a resource','btn')}</div><label>Search<input id="query" value="${esc(q)}"></label><details id="filters" ${innerWidth>760?'open':''}><summary>Filters</summary><div class="row">${select('program','Program',['All programs',...P.map(p=>p.name)])}${select('subject','Subject',['All subjects',...D.subjects.map(s=>s.name)])}${type?'':select('type','Type',['All types',...types.slice(0,route==='search'?5:3)])}</div></details><div id="results"></div>`)
+ function draw(){
+  const q=$('#query').value.toLowerCase(),p=$('#program').value,s=$('#subject').value,k=type||$('#type').value
+  theme(p)
+  const hits=route==='search'&&q?D.subjects.filter(x=>x.name.toLowerCase().includes(q)&&(s==='All subjects'||s===x.name)).flatMap(x=>x.places.filter(a=>p==='All programs'||a.program===p).map(a=>link(path(a.program,a.track,a.year,a.term,x.name),x.name+' · '+[a.program,a.track,a.year?'Year '+a.year:'',a.term].filter(Boolean).join(' / '),'unit'))):[]
+  const matches=route==='search'&&q?P.filter(x=>[x.name,...x.tracks,unit(x.name).code,unit(x.name).name].join(' ').toLowerCase().includes(q)).map(x=>link(path(x.name),x.name,'unit')).join(''):''
+  $('#results').innerHTML=grid(matches)+(hits.length?`<h3>Subject folders (${hits.length})</h3>${grid(hits.join(''))}<h3>Resources</h3>`:'')+cards(R.filter(({entry:e})=>(p==='All programs'||e.place.program===p||D.subjects.find(x=>x.name===e.subject)?.places.some(x=>x.program===p))&&(s==='All subjects'||e.subject===s)&&(k==='All types'||k===e.type)&&(route!=='reviewers'||types.indexOf(e.type)<3)&&[e.title,e.description,e.author,e.subject,e.place.program,e.place.track,unit(e.place.program).code].join(' ').toLowerCase().includes(q)))
+ }
+ $('#query').oninput=$('#filters').onchange=draw;draw()
+}
+function bindPlace(draw){
+ $('#where').onchange=e=>{
+  if(e.target.id==='program')$('#where').innerHTML=locationFields(P.find(p=>p.name===e.target.value))
+  syncTerm();draw()
+ }
+ syncTerm();draw()
+}
+function share(type){
+ page('Add a resource',`<p>Materials stay in this browser only. Clearing site data removes them. Keep a separate copy of important files.</p><form id="submission" class="panel">${select('type','Resource type',types,type)}<div id="where">${locationFields()}</div><div id="subjectBox"></div>${field('author','Contributor display name (self-reported)',80)}${field('title','Title')}<label>Description<textarea required maxlength="1500" id="description"></textarea></label><div id="editor"></div><label><input type="checkbox" required> I own this work or have permission to share it. It contains no restricted exam material.</label><button id="submit">Save in this browser</button></form>`,true)
+ bindPlace(()=>{
+  theme(place().program)
+  const names=subjects().map(s=>s.name)
+  $('#subjectBox').innerHTML=reference(place().program,place().track)+(names.length?select('subject','Subject',names):panel('No subjects listed for this term. Choose another placement or ask the moderator to add a subject.'))
+  $('#submit').disabled=!names.length
+ })
+ function editor(){
+  const t=$('#type').value
+  if(types.indexOf(t)<3){$('#editor').innerHTML='<label>PDF · maximum 10 MB<input type="file" required id="file" accept="application/pdf,.pdf"></label>';return}
+  const quiz=t==='Quiz'
+  $('#editor').innerHTML='<div id="items"></div>'+btn('add',quiz?'Add question':'Add card','soft')
+  function add(){
+   const box=document.createElement('fieldset')
+   box.className='panel'
+   box.innerHTML=`<label>${quiz?'Question':'Front'}<textarea required maxlength="1500"></textarea></label>`+(quiz?[1,2,3,4].map(n=>`<label>Choice ${n}<input required maxlength="500"></label>`).join('')+'<label>Correct choice<select>'+opts([1,2,3,4])+'</select></label>':'')+`<label>${quiz?'Explanation':'Back'}<textarea required maxlength="1500"></textarea></label><button type="button" class="soft">Remove</button>`
+   box.querySelector('button').onclick=()=>{if($('#items').childElementCount>1)box.remove()}
+   $('#items').append(box)
+  }
+  $('#add').onclick=add;add()
+ }
+ $('#type').onchange=editor;editor()
+ $('#submission').onsubmit=async e=>{
+  e.preventDefault()
+  const items=Array.from(document.querySelectorAll('fieldset'),box=>{
+   const [q,a]=box.querySelectorAll('textarea'), choices=Array.from(box.querySelectorAll('input'),x=>x.value.trim())
+   return {question:q.value.trim(),choices,answer:choices.length?choices[box.querySelector('select').value-1]:a.value.trim(),explanation:choices.length?a.value.trim():''}
+  })
+  const data=new FormData()
+  data.append('payload',JSON.stringify({...Object.fromEntries(['type','author','title','description','subject'].map(k=>[k,$('#'+k).value.trim()])),permission:true,place:place(),items}))
+  if($('#file'))data.append('file',$('#file').files[0])
+  $('#submit').disabled=true
+  try{const id=await api('submit',data);location.hash='resource/'+id}
+  finally{if($('#submit'))$('#submit').disabled=false}
+ }
+}
+function resource(id){
+ const r=R.find(r=>r.id==id)
+ if(!r)return page('Resource unavailable',link('home','Home'))
+ const e=r.entry,items=e.items,n=items.length
+ theme(e.place.program)
+ const state=historyData[id]??={};state.viewed=Date.now()
+ function save(){localStorage.studyshare=JSON.stringify(historyData)}
+ save()
+ page(e.title,panel(meta(r).replace(/<h3>.*?<\/h3>/s,'')+esc(e.description))+'<div id="tool"></div>',true)
+ const tool=$('#tool')
+ if(r.bytes){
+  tool.innerHTML=`<div class="actions"><a class="btn" target="_blank" href="${pdfUrls.get(id)}">Preview PDF ↗</a><a href="${pdfUrls.get(id)}" download="StudyShare.pdf">Download PDF</a>${btn('done',state.done?'Completed':'Mark complete','soft')}</div>`
+  $('#done').onclick=()=>{state.done=!state.done;save();resource(id)}
+  return
+ }
+ const quiz=e.type==='Quiz'
+ let order=state.order??items.map((_,i)=>i),index=state.index||0,answers=state.answers??{}
+ function restart(){state.done=false;state.score=null;answers={};index=0;draw()}
+ function draw(){
+  Object.assign(state,{index,answers,order});save()
+  if(quiz&&state.done){
+   tool.innerHTML=`<h3>Score　${state.score} / ${n}</h3>${btn('reset','Try again')}`+items.map((x,i)=>panel(`<b>${answers[i]===x.answer?'Correct':'Incorrect'} · ${esc(x.question)}</b><p>Your answer — ${esc(answers[i]||'Skipped')}</p><p>Correct answer — ${esc(x.answer)}</p>${esc(x.explanation)}`)).join('')
+   $('#reset').onclick=restart;return
+  }
+  const k=order[index],x=items[k]
+  tool.innerHTML=`<div class="row"><b>${quiz?'Question':'Card'} ${index+1} / ${n}</b>${quiz?Object.keys(answers).length+' answered':Object.values(answers).filter(v=>v==='Known').length+' known'}</div><progress max="${n}" value="${index+1}"></progress>`+
+   (quiz?panel('<h3>'+esc(x.question)+'</h3>'+x.choices.map((a,i)=>`<label><input type="radio" name="choice" value="${i}" ${answers[k]===a?'checked':''}> ${esc(a)}</label>`).join('')):btn('flip',esc(x.question)+'<br><small>Flip card</small>','card')+`<p>${answers[k]||'Unrated'}</p>`)+
+   '<div class="row">'+btn('prev','← Previous','soft')+btn('next','Next →','soft')+'</div><div class="actions">'+(quiz?btn('finish','Submit quiz'):btn('known','Known')+btn('review','Review again','soft')+btn('shuffle','Shuffle','soft'))+btn('reset','Restart','soft')+'</div>'
+  $('#prev').disabled=index===0;$('#next').disabled=index===n-1
+  $('#prev').onclick=()=>{index--;draw()};$('#next').onclick=()=>{index++;draw()};$('#reset').onclick=restart
+  if(quiz){
+   tool.onchange=e=>{answers[k]=x.choices[e.target.value];draw()}
+   $('#finish').onclick=()=>{
+    if(Object.keys(answers).length<n&&!confirm('Submit with unanswered questions?'))return
+    state.score=items.filter((a,i)=>a.answer===answers[i]).length;state.done=true;draw()
+   }
+  }else{
+   let back=false
+   $('#flip').onclick=()=>{$('#flip').textContent=(back=!back)?x.answer:x.question}
+   for(const [id,label] of [['known','Known'],['review','Review again']])$('#'+id).onclick=()=>{
+    answers[k]=label;state.done=items.every((_,i)=>answers[i]==='Known');if(index<n-1)index++;draw()
+   }
+   $('#shuffle').onclick=()=>{for(let i=n-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[j],order[i]]=[order[i],order[j]]}index=0;draw()}
+  }
+ }
+ draw()
+}
+async function route(){
+ $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')
+ main.removeAttribute('style');scrollTo(0,0);main.focus({preventScroll:true})
+ const [key,...args]=location.hash.slice(1).split('/').map(decodeURIComponent)
+ ;[D,R,sources]=await Promise.all([api('directory'),api('library'),api('sources.json')])
+ P=D.units.flatMap(u=>u.programs).filter(p=>!p.archived)
+ if(['search','reviewers','flashcards','quizzes'].includes(key))return catalog(key,...args)
+ switch(key){
+ case 'programs':return programs(...args)
+ case 'library':return library(...args)
+ case 'resource':return resource(...args)
+ case 'share':return share(...args)
+
+ case 'study':{
+  const seen=R.filter(r=>historyData[r.id]).sort((a,b)=>historyData[b.id].viewed-historyData[a.id].viewed)
+  return page('My Study','<p>Progress saved on this device. Clearing browser data removes it.</p>'+(seen.map(r=>{
+   const s=historyData[r.id]
+   return panel(link('resource/'+r.id,r.entry.title)+' · '+(s.done?'Completed':'In progress')+(s.score!=null?' · '+s.score+'/'+r.entry.items.length:''))
+  }).join('')||link('programs','Browse programs →')))
+ }
+ case 'about':return page('About StudyShare',panel(`<h3>Study smarter. Learn together.</h3><p>StudyShare is an independent student project for Holy Angel University students. It has no university endorsement. Our goal is to make peer-created materials easy to find and study across programs.</p><p>Contribute original or permitted work, credit your sources and keep private information and restricted exams out of submissions. Contributor names are self-reported. The live edition saves your materials on this device. Shared submissions and moderation require the Java application. Verify study material against your course guidance.</p><h3>Academic sources</h3><p>Department marks are from HAU. Archived subjects are linked to their sources in each program. Elective options may vary by cohort.</p>${Object.entries(sources.units).map(([code,url])=>`<a href="${url}">${esc(code)}</a>`).join(' · ')}<h3>Campus photography</h3><p><a href="https://commons.wikimedia.org/wiki/File:Holy_Angel_University_Main_Building_(Santo_Rosario,_Angeles,_Pampanga;_05-27-2023).jpg">Main Building by Patrickroque01</a>, cropped for display under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><a href="https://commons.wikimedia.org/wiki/File:Fountain_at_the_Holy_Angel_University_in_Angeles_City,_Pampanga,_Philippines_(2).jpg">Campus fountain by Pancit Canton Media</a> (CC0).`),true)
+ default:document.title='StudyShare';home()
+ }
+}
+window.onhashchange=route;route()
