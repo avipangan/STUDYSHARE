@@ -90,3 +90,6 @@ section :focus-visible{outline:3px solid #fed353}
 .bookmark[aria-pressed=true]{background:#fed353;color:#231f20}
 .panel>.bookmark{float:right}
 @media(max-width:760px){.file-row{align-items:flex-start;flex-direction:column}.folder,.file-row{padding:15px;gap:12px}.folder svg{width:24px}.folder span{max-width:65px}.bookmark{padding:10px 14px}}
+
+.shared-link{background:#231f20;color:#fff;text-align:center;padding:10px 5%;font-size:14px}
+.shared-link a{color:#fed353;display:inline-block;margin:0 8px}

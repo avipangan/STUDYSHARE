@@ -1,6 +1,6 @@
 # StudyShare
 
-Independent student project for Holy Angel University students. [Open StudyShare](https://avipangan.github.io/STUDYSHARE/)
+Independent student project for Holy Angel University students. [Open the shared library](https://studyshare-hau-avipangan.onrender.com/) · [Moderator sign-in](https://studyshare-hau-avipangan.onrender.com/login) · [Personal library](https://avipangan.github.io/STUDYSHARE/)
 
 The GitHub Pages edition in docs/ includes the directory and personal study tools. It stores your files and progress only in your browser. The Spring Boot version below adds a shared library, submissions and moderator review.
 
